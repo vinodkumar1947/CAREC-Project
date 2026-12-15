@@ -1,6 +1,6 @@
 ## Issue reference
 
-Closes CARE- / #
+<!-- Use Refs #15 for shared practice PRs. Use Closes #<number> only when this PR completes the issue. -->
 
 ## Summary
 
@@ -28,7 +28,7 @@ Affected requirements/hazards and failure behavior:
 
 ## Checklist
 
-- [ ] This PR is focused and uses an approved branch (`feature/CARE-###`, `fix/CARE-###`, `research/CARE-###`, `docs/CARE-###`, or `simulation/CARE-###`).
+- [ ] This PR is focused and uses an approved branch (`feature/CARE-###`, `fix/CARE-###`, `research/CARE-###`, `docs/CARE-###`, or `simulation/CARE-###`) or the shared practice format `docs/<issue-number>-<github-name>`.
 - [ ] Acceptance criteria are satisfied and evidence is attached.
 - [ ] Tests were added/updated and relevant local checks pass.
 - [ ] Documentation, interfaces, requirements, hazards, and traceability were updated when affected.

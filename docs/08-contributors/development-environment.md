@@ -2,7 +2,7 @@
 
 Status: Proposed
 Owner: Developer Experience Workstream
-Last Updated: 2026-08-29
+Last Updated: 2026-12-15
 Related Issues: CARE-004, CARE-043
 Related ADRs: ADR-0001, ADR-0002
 
@@ -143,10 +143,11 @@ Graphical simulation, GPU acceleration, USB/sensor passthrough, hardware-in-the-
 
 ## Verification
 
-Inside the CAREC Dev Container run:
+Run these commands from the repository root inside the CAREC Dev Container.
 
 ```bash
 ./scripts/bootstrap.sh --check
+python3 scripts/contributor_check.py --track ros
 python3 -m pytest tests/unit -v
 ```
 
