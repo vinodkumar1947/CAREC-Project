@@ -21,6 +21,10 @@ Scope: branch `feature/CARE-053`, accessibility review starter and onboarding ch
 | Original unit-test workflow | Reproduced a missing `autonomy_ws` import with the `pytest` executable; changed CI to the documented `python -m pytest` invocation |
 | Safety traceability | Pre-existing failure: missing `docs/safety/failure_modes.md`; [#59](https://github.com/vinodkumar1947/CAREC-Project/issues/59) tracks canonical mappings/evidence repair |
 
+## Reconciliation with main
+
+The table above records the original pilot checks. Main at `adb1707` reads `docs/06-safety/risk-register.md` for traceability. A passing structural check cannot establish that each hazard is linked to the right evidence. Issue #59 still requires separate review and resolution before release.
+
 ## Not yet verified
 
 - Downloaded report contents were checked through contract tests, not by inspecting the browser's downloaded file.

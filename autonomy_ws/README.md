@@ -4,9 +4,9 @@ This directory will contain the ROS 2 simulation-first autonomy stack. It curren
 
 ## Current gate
 
-Package scaffolding is intentionally blocked until [issue #17](https://github.com/vinodkumar1947/CAREC-Project/issues/17) approves the stable ROS interfaces and safety boundary. [Issue #20](https://github.com/vinodkumar1947/CAREC-Project/issues/20) then creates the workspace packages and CI build.
+[ADR-0009](../docs/11-decisions/ADR-0009-stable-ros-interfaces.md) records the accepted ROS interfaces and safety boundary from [issue #17](https://github.com/vinodkumar1947/CAREC-Project/issues/17). [Issue #20](https://github.com/vinodkumar1947/CAREC-Project/issues/20) covers package scaffolding and the CI build.
 
-Planned responsibilities are documented in the [autonomy architecture](../docs/03-system-architecture/README.md).
+See the [architecture index](../docs/03-system-architecture/README.md) and [high-level architecture](../docs/03-system-architecture/high-level-architecture.md) for planned responsibilities.
 
 ## Contributor environment
 
