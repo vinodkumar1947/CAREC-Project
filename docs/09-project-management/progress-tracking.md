@@ -12,7 +12,23 @@ A PR earns credit only through completed issues. Multiple PRs closing the same
 issue earn its points once. A PR closing several scored issues earns each once.
 Reopening removes credit. Duplicate and not-planned closures earn zero.
 
-## Assign points
+## Automatic estimates
+
+For new issues after #59, use the normal Track and Difficulty fields. The workflow
+records estimates in [automatic-points.json](../../evaluation/automatic-points.json).
+Good first issue, beginner or unspecified gets 1 point, intermediate 2, advanced 3.
+Opening an issue earns nothing. Completed work adds its estimate up to the category
+limit. Estimates can exceed the remaining budget. The score never exceeds 100%.
+
+A workstream label takes precedence over the form, then title keywords are a fallback.
+See [track mappings](../../scripts/issue_allocations.py). For example, use
+`workstream:navigation` and `difficulty:advanced` for 3 navigation points.
+A null deliverable means the estimate is unscored until a matching track is supplied.
+To exclude a parent task or duplicate, apply `progress:skip`. Issues from external
+reporters need the maintainer label `progress:approved`. Edits and label changes
+recalculate estimates even after closure. Only category, number and points are stored.
+
+## Optional overrides
 
 Edit [issue-points.json](../../evaluation/issue-points.json) in a reviewed change.
 Under the appropriate deliverable, map a CAREC issue number to positive whole
@@ -25,7 +41,7 @@ The deliverable weight limits the baseline plus all assigned points.
 ## Reconcile
 
 The [workflow](../../.github/workflows/progress.yml) checks current issue states
-after closures, reopenings, pushes to main and daily. Use Run workflow on main
+after creation, edits, label changes, closures, reopenings, pushes to main and daily. Use Run workflow on main
 to retry manually. It commits changed totals and the generated scorecard together.
 If a tracked issue is deleted, transferred or inaccessible, review and remove or
 replace the mapping before retrying. Failed reads leave the last published score intact.

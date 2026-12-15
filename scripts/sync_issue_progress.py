@@ -1,11 +1,11 @@
 """Rebuild the score from reviewed allocations and current GitHub issue states."""
 import json
-import subprocess
+from issue_allocations import REPO, allocate, snapshot
 from datetime import datetime, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-REPO = "vinodkumar1947/CAREC-Project"
+AUTO = ROOT / "evaluation/automatic-points.json"
 STATUS = ROOT / "evaluation/status.json"
 PLAN = ROOT / "evaluation/issue-points.json"
 
@@ -19,20 +19,11 @@ def unique_keys(pairs):
     return result
 
 
-def completed(number):
-    result = subprocess.check_output([
-        "gh", "api", f"repos/{REPO}/issues/{number}",
-        "--jq", "{html_url, number, state, state_reason, is_pr: has(\"pull_request\")}",
-    ])
-    issue = json.loads(result)
-    if issue["html_url"] != f"https://github.com/{REPO}/issues/{number}":
-        raise ValueError(f"Check transferred issue #{number}")
-    if issue["number"] != number or issue["is_pr"] or issue["state"] not in ("open", "closed"):
-        raise ValueError(f"Expected a CAREC issue for #{number}")
+def completed(issue):
     return issue["state"] == "closed" and issue["state_reason"] == "completed"
 
 
-def calculate(status, plan, is_completed):
+def calculate(status, plan, is_completed, automatic=None):
     rows = status["progress"]
     if sorted(plan) != sorted(row["deliverable"] for row in rows):
         raise ValueError("Scorecard and issue plan must cover the same deliverables")
@@ -55,6 +46,10 @@ def calculate(status, plan, is_completed):
         allocation = plan[row["deliverable"]]
         done = [key for key in allocation["issues"] if is_completed(int(key))]
         row["earned"] = allocation["baseline"] + sum(allocation["issues"][key] for key in done)
+        for key, entry in (automatic or {}).items():
+            if entry["deliverable"] == row["deliverable"] and key not in seen and is_completed(int(key)):
+                done.append(key)
+                row["earned"] = min(row["weight"], row["earned"] + entry["points"])
         if done:
             row["completed_issues"] = [int(key) for key in done]
         else:
@@ -66,7 +61,10 @@ def main():
     original = STATUS.read_text(encoding="utf-8")
     status = json.loads(original)
     plan = json.loads(PLAN.read_text(encoding="utf-8"), object_pairs_hook=unique_keys)
-    calculate(status, plan, completed)
+    issues = snapshot()
+    automatic = allocate(issues, plan)
+    calculate(status, plan, lambda n: completed(issues[n]), automatic)
+    AUTO.write_text(json.dumps(automatic, indent=2) + "\n", encoding="utf-8")
     print(f"Earned progress: {status['overall_percent']}%")
     if status != json.loads(original):
         status["updated"] = datetime.now(timezone.utc).date().isoformat()
