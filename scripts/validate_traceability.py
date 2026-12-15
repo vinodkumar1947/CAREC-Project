@@ -1,46 +1,122 @@
 #!/usr/bin/env python3
-"""Fail CI when traceability references are missing from repository evidence."""
+"""Check CAREC evidence references without importing application code or pytest."""
 
+import ast
 import json
-import re
 from pathlib import Path
 
-
 ROOT = Path(__file__).resolve().parents[1]
-TRACE = (ROOT / "docs/traceability.md").read_text(encoding="utf-8")
-HAZARDS = (ROOT / "docs/06-safety/risk-register.md").read_text(encoding="utf-8")
-TEST_TEXT = "\n".join(
-    path.read_text(encoding="utf-8")
-    for path in sorted((ROOT / "tests").rglob("*"))
-    if path.is_file() and path.suffix in {".py", ".cpp"}
-)
+REGISTER = "docs/06-safety/risk-register.md"
+TRACE = "docs/traceability.md"
+TESTS = "tests/unit/test_reference_simulation.py"
+SCENARIOS = "evaluation/scenarios/baseline.json"
+FAULT_TEST = "test_faults_deterministically_stop"
+
+# Changes to these pairings require review alongside the matrix.
+# Hazard IDs, reference test, scenario ID and expected outcome.
+REFERENCE = {
+    "REQ-SAFE-001": ("HAZ-002", FAULT_TEST, "SCN-003", "COMMAND_STALE"),
+    "REQ-SAFE-002": ("HAZ-003", FAULT_TEST, "SCN-004", "SENSOR_STALE"),
+    "REQ-SAFE-003": ("HAZ-004", FAULT_TEST, "SCN-005", "LOCALIZATION_INVALID"),
+    "REQ-SAFE-004": ("HAZ-001", FAULT_TEST, "SCN-002", "OBSTACLE_STOP"),
+    "REQ-SAFE-005": ("HAZ-005", "test_emergency_stop_latches_until_authorized_reset",
+                     "SCN-006", "ESTOP_LATCHED"),
+    "REQ-SAFE-006": ("HAZ-006", "test_commands_are_limited", "None", None),
+}
+OTHER = {
+    "REQ-FW-001": ("HAZ-003, HAZ-009", "Unavailable", "None", "Historical"),
+    "REQ-CYB-001": ("HAZ-013", "Unavailable", "None", "Historical"),
+    "REQ-CYB-002": ("HAZ-012", "Unavailable", "None", "Historical"),
+    "REQ-ADP-001": ("HAZ-002, HAZ-011", "ADR-0004, ADR-0009", "None", "Design only"),
+}
 
 
-def main() -> None:
-    requirements = set(re.findall(r"REQ-[A-Z]+-\d{3}", TRACE))
-    linked_hazards = set(re.findall(r"HAZ-\d{3}", TRACE))
-    known_hazards = set(re.findall(r"HAZ-\d{3}", HAZARDS))
-    test_names = set(re.findall(r"`(test_[A-Za-z0-9_\[\]-]+)", TRACE))
-    scenarios = json.loads(
-        (ROOT / "evaluation/scenarios/baseline.json").read_text(encoding="utf-8")
-    )["scenarios"]
+def read(root, path):
+    file = root / path
+    if not file.is_file() or not (text := file.read_text(encoding="utf-8").strip()):
+        raise ValueError(f"Missing or empty evidence file: {path}")
+    return text
 
-    if not requirements:
-        raise SystemExit("No requirements found in traceability table")
-    missing_hazards = linked_hazards - known_hazards
-    if missing_hazards:
-        raise SystemExit(f"Unknown linked hazards: {sorted(missing_hazards)}")
-    missing_tests = {name.split("[")[0] for name in test_names if name.split("[")[0] not in TEST_TEXT}
-    if missing_tests:
-        raise SystemExit(f"Referenced tests not found: {sorted(missing_tests)}")
-    scenario_ids = [item["id"] for item in scenarios]
-    if len(scenario_ids) != len(set(scenario_ids)):
-        raise SystemExit("Scenario IDs must be unique")
-    print(
-        f"Traceability valid: {len(requirements)} requirements, "
-        f"{len(linked_hazards)} linked hazards, {len(scenarios)} scenarios"
-    )
+
+def table(root, path, prefix, columns):
+    rows = {}
+    for number, line in enumerate(read(root, path).splitlines(), 1):
+        cells = [cell.strip() for cell in line.strip().strip("|").split("|")]
+        key = cells[0]
+        if not key.startswith(prefix):
+            continue
+        if key in rows or len(cells) != columns or not all(cells):
+            raise ValueError(f"{path}:{number}: duplicate or malformed {key}")
+        rows[key] = cells[1:]
+    return rows
+
+
+def fault_reasons(function):
+    # Read only the expected reason column. Inputs can contain Command calls.
+    for mark in function.decorator_list:
+        if (isinstance(mark, ast.Call) and isinstance(mark.func, ast.Attribute)
+                and mark.func.attr == "parametrize" and len(mark.args) >= 2
+                and ast.literal_eval(mark.args[0]) == ("fault", "reason")
+                and isinstance(mark.args[1], (ast.List, ast.Tuple))):
+            return {ast.literal_eval(case.elts[1]) for case in mark.args[1].elts
+                    if isinstance(case, ast.Tuple) and len(case.elts) == 2}
+    raise ValueError(f"{TESTS}: cannot find fault and reason cases for {FAULT_TEST}")
+
+
+def validate(root):
+    rows = table(root, TRACE, "REQ-", 6)
+    hazards = table(root, REGISTER, "HAZ-", 9)
+    expected = REFERENCE.keys() | OTHER.keys()
+    if rows.keys() != expected:
+        raise ValueError(f"{TRACE}: missing or unreviewed requirements: {sorted(expected ^ rows.keys())}")
+
+    for path in ("docs/06-safety/failure-modes.md", "autonomy_ws/carec_simulation/core.py",
+                 "docs/11-decisions/ADR-0004-motor-control-interface.md",
+                 "docs/11-decisions/ADR-0009-stable-ros-interfaces.md"):
+        read(root, path)
+
+    scenarios = {}
+    for case in json.loads(read(root, SCENARIOS))["scenarios"]:
+        key = case["id"]
+        if not key or key in scenarios:
+            raise ValueError(f"{SCENARIOS}: duplicate or empty scenario ID {key!r}")
+        scenarios[key] = case["expected"]
+    outcomes = {"SCN-001": "OK"}
+    tree = ast.parse(read(root, TESTS), filename=TESTS)
+    tests = {node.name: node for node in tree.body if isinstance(node, ast.FunctionDef)}
+    contracts = OTHER.copy()
+    for req, (hazard, name, scenario, reason) in REFERENCE.items():
+        if name not in tests:
+            raise ValueError(f"{req}: missing {name} in {TESTS}")
+        if scenario != "None":
+            outcomes[scenario] = reason
+        if name == FAULT_TEST:
+            if reason not in fault_reasons(tests[name]):
+                raise ValueError(f"{req}: {TESTS} lacks parameter {reason}")
+            name += f"[{reason}]"
+        evidence = f"TST-SAFE-{req[-3:]} `{name}`"
+        if req == "REQ-SAFE-004":
+            if "test_forward_stop_boundary" not in tests:
+                raise ValueError(f"{req}: missing test_forward_stop_boundary in {TESTS}")
+            evidence += " and `test_forward_stop_boundary`"
+        contracts[req] = (hazard, evidence, scenario, "Reference model")
+
+    for key, outcome in outcomes.items():
+        if scenarios.get(key) != outcome:
+            raise ValueError(f"{SCENARIOS}: expected {key} with outcome {outcome}")
+    for req, contract in contracts.items():
+        actual = rows[req][1:]  # The first column after the ID is the statement.
+        for field, value, wanted in zip(("hazards", "evidence", "scenario", "scope"), actual, contract):
+            if value != wanted:
+                raise ValueError(f"{TRACE}: {req} {field}: expected {wanted}, found {value}")
+        for hazard in actual[0].split(", "):
+            if hazard not in hazards:
+                raise ValueError(f"{req}: {hazard} missing from {REGISTER}")
+    return f"Traceability valid: {len(rows)} requirements, {len(REFERENCE)} reference requirements, {len(scenarios)} scenarios"
 
 
 if __name__ == "__main__":
-    main()
+    try:
+        print(validate(ROOT))
+    except (ValueError, KeyError, TypeError, SyntaxError, OSError) as error:
+        raise SystemExit(f"Traceability check failed: {error}") from error
