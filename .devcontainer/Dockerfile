@@ -1,14 +1,13 @@
 FROM osrf/ros:jazzy-desktop-full
 
 ARG USERNAME=carec
-ARG USER_UID=1000
-ARG USER_GID=1000
 
 RUN apt-get update \
     && apt-get install -y --no-install-recommends \
        clang-format \
        clang-tidy \
        git \
+       python3-colcon-common-extensions \
        python3-pip \
        python3-pytest \
        python3-venv \
