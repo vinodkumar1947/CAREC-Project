@@ -1,0 +1,11 @@
+{
+  "Reproducible contributor setup": {"baseline": 3, "issues": {"16": 3, "34": 2, "36": 2}},
+  "Digital wheelchair and sensors": {"baseline": 0, "issues": {"20": 2, "21": 4, "22": 4, "23": 3, "24": 2}},
+  "Safety kernel": {"baseline": 1, "issues": {"25": 6, "26": 6, "59": 1}},
+  "Scenario and metrics framework": {"baseline": 1, "issues": {"27": 5, "31": 3, "32": 2}},
+  "Shared control": {"baseline": 0, "issues": {"30": 5}},
+  "Supervised navigation": {"baseline": 0, "issues": {"28": 4, "29": 4}},
+  "Perception research": {"baseline": 0, "issues": {}},
+  "Hardware-in-the-loop validation": {"baseline": 0, "issues": {}},
+  "Controlled physical validation": {"baseline": 0, "issues": {}}
+}

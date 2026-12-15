@@ -53,9 +53,16 @@ def generate() -> str:
     ]
 
     for item in status["progress"]:
+        evidence = item["evidence"]
+        if item.get("completed_issues"):
+            links = ", ".join(
+                f"[#{n}](https://github.com/vinodkumar1947/CAREC-Project/issues/{n})"
+                for n in item["completed_issues"]
+            )
+            evidence = f"Completed: {links}. Baseline: {evidence}"
         lines.append(
             f"| {item['deliverable']} | {item['weight']}% | "
-            f"{item['earned']}% | {item['evidence']} |"
+            f"{item['earned']}% | {evidence} |"
         )
 
     lines.extend([

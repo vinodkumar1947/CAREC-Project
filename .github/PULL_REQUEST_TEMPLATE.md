@@ -1,6 +1,6 @@
 ## Issue reference
 
-Closes CARE- / #
+<!-- Use Closes #123 for work completed by this PR. Use Refs #123 for partial work. -->
 
 ## Summary
 

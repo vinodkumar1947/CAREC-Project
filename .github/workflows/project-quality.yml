@@ -19,6 +19,9 @@ jobs:
         with:
           fetch-depth: 2
 
+      - name: Check issue scoring rules
+        run: python3 -B scripts/test_issue_progress.py
+
       - name: Validate project status
         run: python3 scripts/validate_status.py
 
