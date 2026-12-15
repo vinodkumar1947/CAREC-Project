@@ -28,7 +28,7 @@ The existing firmware prototype is tracked separately because it does not satisf
 
 - **Simulation regression:** `configured-reference-model`
 - **Checked-in test files:** 1
-- **Test functions discovered:** 6
+- **Test functions discovered:** 8
 - **Execution result:** A passing CI result is not stored in the checked-in test evidence; consult the latest CI run.
 
 ## Safety scenarios

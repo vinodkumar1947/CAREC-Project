@@ -69,3 +69,32 @@ def test_simulation_is_repeatable():
 def test_simulator_rejects_invalid_timestep():
     with pytest.raises(ValueError):
         WheelchairSim().step(Command(0.0, 0.0, 0), 0.0)
+
+
+@pytest.mark.parametrize(
+    ("changes", "reason"),
+    [
+        ({"command": Command(float("nan"), 0.0, 1000)}, "COMMAND_INVALID"),
+        ({"command": Command(0.4, float("inf"), 1000)}, "COMMAND_INVALID"),
+        ({"command": Command(0.4, 0.0, 1001)}, "COMMAND_INVALID"),
+        ({"command": Command(0.4, 0.0, -1)}, "COMMAND_INVALID"),
+        ({"sensor_stamp_ms": 1001}, "SENSOR_INVALID"),
+        ({"nearest_obstacle_m": float("nan")}, "SENSOR_INVALID"),
+        ({"nearest_obstacle_m": float("inf")}, "SENSOR_INVALID"),
+        ({"nearest_obstacle_m": -0.1}, "SENSOR_INVALID"),
+        ({"now_ms": -1}, "CLOCK_INVALID"),
+    ],
+)
+def test_invalid_inputs_produce_zero_motion(changes, reason):
+    output = SafetySupervisor().evaluate(state(**changes))
+    assert not output.allowed
+    assert output.reason == reason
+    assert output.command.linear_mps == 0.0
+    assert output.command.angular_rps == 0.0
+
+
+def test_emergency_stop_remains_latched_with_invalid_input():
+    supervisor = SafetySupervisor()
+    output = supervisor.evaluate(state(now_ms=-1, emergency_stop=True))
+    assert output.reason == "ESTOP_LATCHED"
+    assert supervisor.evaluate(state()).reason == "ESTOP_LATCHED"
