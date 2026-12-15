@@ -1,0 +1,37 @@
+name: ROS Workspace
+
+on:
+  pull_request:
+    branches: [main]
+    paths: ['autonomy_ws/src/**', '.github/workflows/ros-workspace.yml']
+  push:
+    branches: [main]
+    paths: ['autonomy_ws/src/**', '.github/workflows/ros-workspace.yml']
+
+permissions:
+  contents: read
+
+jobs:
+  workspace:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    container: ros:jazzy-ros-base
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v5
+      - name: Install build tooling
+        run: |
+          apt-get update
+          apt-get install -y --no-install-recommends python3-colcon-common-extensions ros-jazzy-launch-ros ros-jazzy-rosidl-default-generators ros-jazzy-rosidl-default-runtime
+      - name: Build the workspace and run the headless probe
+        working-directory: autonomy_ws
+        env:
+          ROS_LOCALHOST_ONLY: '1'
+        run: |
+          source /opt/ros/jazzy/setup.bash
+          colcon build --base-paths src --event-handlers console_direct+
+          source install/setup.bash
+          timeout 30s ros2 launch carec_bringup workspace_smoke.launch.py | tee workspace-smoke.log
+          grep -q CAREC_WORKSPACE_SMOKE_OK workspace-smoke.log
