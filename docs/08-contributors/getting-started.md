@@ -6,10 +6,26 @@ Last Updated: 2026-08-23
 Related Issues: CARE-043, CARE-044
 Related ADRs: ADR-0001, ADR-0002
 
-1. Read the root README, vision, safety philosophy, roadmap, and contribution policy.
-2. Fork or clone the repository and run `./scripts/bootstrap.sh --check`.
-3. Run `python3 -m pytest tests/obstacle_test.py tests/unit -v`.
-4. Choose a `hardware:not-required`, `status:ready` issue with explicit acceptance criteria.
-5. Comment to coordinate, create a correctly named branch, make one focused change, and open a PR.
+## Run the reference simulation tests
 
-No hardware is required for ROS 2 nodes, algorithms, simulation assets, AI evaluation, synthetic data, tests, documentation, UI mocks, backend contracts, CI, or safety analysis. Hardware-dependent code must sit behind documented interfaces and mocks.
+Use Git and Python 3.11 or later. Run these commands in a Linux, macOS, or Windows WSL shell from a directory where you can create a checkout:
+
+```bash
+git clone https://github.com/vinodkumar1947/CAREC-Project.git
+cd CAREC-Project
+./scripts/bootstrap.sh --check
+python3 -m venv ../carec-venv
+source ../carec-venv/bin/activate
+python -m pip install pytest
+python -m pytest tests/unit -v
+```
+
+These tests run the Python reference model. Use the [development environment guide](development-environment.md) for ROS 2 and Gazebo work.
+
+## Pick a task
+
+1. Read the [vision](../01-project-overview/vision.md), [safety philosophy](../06-safety/safety-philosophy.md), and [contribution policy](../../CONTRIBUTING.md).
+2. Choose a [ready, hardware-free issue](https://github.com/vinodkumar1947/CAREC-Project/issues?q=is%3Aissue+is%3Aopen+label%3Aready+label%3Ano-hardware) with explicit acceptance criteria.
+3. Comment on the issue to coordinate, fork the repository, and open a focused pull request from your fork. Include the test results requested in the issue.
+
+**Technical maintainer and requirements owner:** Vinod Kumar ([`@vinodkumar1947`](https://github.com/vinodkumar1947)). Keep implementation questions and verification evidence on the issue or pull request.
