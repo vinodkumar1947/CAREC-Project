@@ -14,7 +14,7 @@ No completion percentages are assigned without evidence. Advancement requires do
 
 ## Phase 0 — Foundation
 
-Requirements, architecture, repository structure, simulation-platform selection, contributor workflow, and preliminary safety framework. **Current phase.**
+Requirements, architecture, repository structure, simulation-platform selection, contributor workflow, and preliminary safety framework. **Current phase.** Active development and validation are simulation only. The hardware phases below are deferred roadmap items.
 
 ## Phase 1 — Digital Wheelchair
 

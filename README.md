@@ -6,7 +6,9 @@
 
 CAREC develops transparent, testable technology for safer and more independent powered-wheelchair mobility while preserving user control. The current engineering focus is a **simulation-first ROS 2 autonomy stack**: digital wheelchair modeling, manual and shared control, localization, navigation, perception, deterministic safety supervision, and reproducible scenario testing.
 
-> **Current phase: CAREC Sim foundation.** CAREC is not a medical device, is not certified for clinical use, and does not currently provide validated autonomous wheelchair operation. Simulation results are not evidence of physical-wheelchair safety.
+> **Current phase: CAREC Sim foundation (simulation only).** All current development and validation run in software. Physical wheelchair hardware, embedded firmware, and device integration are outside the active scope.
+>
+> CAREC is not a medical device, is not certified for clinical use, and does not currently provide validated autonomous wheelchair operation. Simulation results are not evidence of physical-wheelchair safety.
 
 ## Current architecture direction
 
