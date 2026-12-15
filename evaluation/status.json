@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated": "2026-08-22",
+  "updated": "2026-12-15",
   "milestone": "reference-safety-foundation",
   "overall_percent": 5,
   "autonomy_build": "dependency-free-reference-model",
@@ -12,25 +12,25 @@
       "deliverable": "Reproducible contributor setup",
       "weight": 10,
       "earned": 3,
-      "evidence": "Container specified; full clean build still pending"
+      "evidence": "[WSL2 validation](https://github.com/vinodkumar1947/CAREC-Project/blob/adb1707fdb19e9002579969e24a825a820e26d1c/docs/07-testing/windows-wsl2-validation.md) recorded a successful container rebuild and 9 passing pytest cases. RViz display blocked."
     },
     {
       "deliverable": "Digital wheelchair and sensors",
       "weight": 15,
       "earned": 0,
-      "evidence": "Not implemented"
+      "evidence": "Python motion model available. Gazebo wheelchair, indoor world and simulated sensors pending."
     },
     {
       "deliverable": "Safety kernel",
       "weight": 20,
       "earned": 1,
-      "evidence": "Dependency-free executable reference contract and fault tests"
+      "evidence": "Python supervisor and fault tests available. ROS 2 integration pending."
     },
     {
       "deliverable": "Scenario and metrics framework",
       "weight": 15,
       "earned": 1,
-      "evidence": "Six baseline scenario IDs and CI regression; metrics/reporting pending"
+      "evidence": "Six baseline scenarios defined. Unit regression configured in CI. Scenario metrics and reporting pending."
     },
     {
       "deliverable": "Shared control",
