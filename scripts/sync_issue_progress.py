@@ -23,7 +23,7 @@ def completed(issue):
     return issue["state"] == "closed" and issue["state_reason"] == "completed"
 
 
-def calculate(status, plan, is_completed, automatic=None):
+def calculate(status, plan, is_completed, automatic=None, issues_by_number=None):
     rows = status["progress"]
     if sorted(plan) != sorted(row["deliverable"] for row in rows):
         raise ValueError("Scorecard and issue plan must cover the same deliverables")
@@ -44,12 +44,22 @@ def calculate(status, plan, is_completed, automatic=None):
 
     for row in rows:
         allocation = plan[row["deliverable"]]
-        done = [key for key in allocation["issues"] if is_completed(int(key))]
-        row["earned"] = allocation["baseline"] + sum(allocation["issues"][key] for key in done)
+        assigned = dict(allocation["issues"])
         for key, entry in (automatic or {}).items():
-            if entry["deliverable"] == row["deliverable"] and key not in seen and is_completed(int(key)):
-                done.append(key)
-                row["earned"] = min(row["weight"], row["earned"] + entry["points"])
+            if entry["deliverable"] == row["deliverable"] and key not in seen:
+                assigned[key] = entry["points"]
+        done = [key for key in assigned if is_completed(int(key))]
+        earned = allocation["baseline"] + sum(assigned[key] for key in done)
+        row["earned"] = min(row["weight"], earned)
+        if issues_by_number is not None:
+            row["baseline"] = allocation["baseline"]
+            row["issues"] = [
+                {"number": int(key), "points": points,
+                 "title": issues_by_number[int(key)]["title"],
+                 "state": issues_by_number[int(key)]["state"],
+                 "completed": key in done}
+                for key, points in sorted(assigned.items(), key=lambda pair: int(pair[0]))
+            ]
         if done:
             row["completed_issues"] = [int(key) for key in done]
         else:
@@ -63,7 +73,7 @@ def main():
     plan = json.loads(PLAN.read_text(encoding="utf-8"), object_pairs_hook=unique_keys)
     issues = snapshot()
     automatic = allocate(issues, plan)
-    calculate(status, plan, lambda n: completed(issues[n]), automatic)
+    calculate(status, plan, lambda n: completed(issues[n]), automatic, issues)
     AUTO.write_text(json.dumps(automatic, indent=2) + "\n", encoding="utf-8")
     print(f"Earned progress: {status['overall_percent']}%")
     if status != json.loads(original):

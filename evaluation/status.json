@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated": "2026-08-22",
+  "updated": "2026-12-16",
   "milestone": "reference-safety-foundation",
   "overall_percent": 5,
   "autonomy_build": "dependency-free-reference-model",
@@ -12,55 +12,261 @@
       "deliverable": "Reproducible contributor setup",
       "weight": 10,
       "earned": 3,
-      "evidence": "Container specified; full clean build still pending"
+      "evidence": "Container specified; full clean build still pending",
+      "baseline": 3,
+      "issues": [
+        {
+          "number": 15,
+          "points": 1,
+          "title": "[Foundation] Complete contributor practice pull request",
+          "state": "open",
+          "completed": false
+        },
+        {
+          "number": 16,
+          "points": 3,
+          "title": "[DevEx] Verify the ROS 2 development container on CPU-only computers",
+          "state": "open",
+          "completed": false
+        },
+        {
+          "number": 34,
+          "points": 2,
+          "title": "[DevEx] Validate CAREC Dev Container on Ubuntu 24.04",
+          "state": "open",
+          "completed": false
+        },
+        {
+          "number": 36,
+          "points": 2,
+          "title": "[DevEx] Validate CAREC Dev Container on macOS",
+          "state": "open",
+          "completed": false
+        },
+        {
+          "number": 41,
+          "points": 1,
+          "title": "[Project Sync] Keep main, issues, GitBook, Discord, and READMEs aligned",
+          "state": "open",
+          "completed": false
+        },
+        {
+          "number": 42,
+          "points": 1,
+          "title": "[DevEx] Configure GitHub-to-Discord project notifications",
+          "state": "open",
+          "completed": false
+        },
+        {
+          "number": 53,
+          "points": 1,
+          "title": "[Pilot] Deliver hardware-free contributor onboarding and accessibility review starter",
+          "state": "open",
+          "completed": false
+        },
+        {
+          "number": 55,
+          "points": 2,
+          "title": "[Pilot] Add documented keyboard navigation for review observations",
+          "state": "open",
+          "completed": false
+        },
+        {
+          "number": 56,
+          "points": 1,
+          "title": "[Pilot] Introduce a translation dictionary with one reviewed sample locale",
+          "state": "open",
+          "completed": false
+        }
+      ]
     },
     {
       "deliverable": "Digital wheelchair and sensors",
       "weight": 15,
       "earned": 0,
-      "evidence": "Not implemented"
+      "evidence": "Not implemented",
+      "baseline": 0,
+      "issues": [
+        {
+          "number": 20,
+          "points": 2,
+          "title": "[Simulation] Scaffold the ROS 2 autonomy workspace",
+          "state": "open",
+          "completed": false
+        },
+        {
+          "number": 21,
+          "points": 4,
+          "title": "[Simulation] Model a configurable powered wheelchair digital twin",
+          "state": "open",
+          "completed": false
+        },
+        {
+          "number": 22,
+          "points": 4,
+          "title": "[Simulation] Add virtual odometry, IMU, depth, and LiDAR sensors",
+          "state": "open",
+          "completed": false
+        },
+        {
+          "number": 23,
+          "points": 3,
+          "title": "[Simulation] Create accessible apartment and corridor worlds",
+          "state": "open",
+          "completed": false
+        },
+        {
+          "number": 24,
+          "points": 2,
+          "title": "[Simulation] Add keyboard teleoperation and baseline telemetry",
+          "state": "open",
+          "completed": false
+        }
+      ]
     },
     {
       "deliverable": "Safety kernel",
       "weight": 20,
       "earned": 1,
-      "evidence": "Dependency-free executable reference contract and fault tests"
+      "evidence": "Dependency-free executable reference contract and fault tests",
+      "baseline": 1,
+      "issues": [
+        {
+          "number": 25,
+          "points": 6,
+          "title": "[Safety] Implement command timeout and motion-limit supervisor",
+          "state": "open",
+          "completed": false
+        },
+        {
+          "number": 26,
+          "points": 6,
+          "title": "[Safety] Configure footprint-aware collision monitoring",
+          "state": "open",
+          "completed": false
+        },
+        {
+          "number": 59,
+          "points": 1,
+          "title": "[Quality] Reconcile stale safety traceability paths and hazard evidence before release",
+          "state": "open",
+          "completed": false
+        }
+      ]
     },
     {
       "deliverable": "Scenario and metrics framework",
       "weight": 15,
       "earned": 1,
-      "evidence": "Six baseline scenario IDs and CI regression; metrics/reporting pending"
+      "evidence": "Six baseline scenario IDs and CI regression; metrics/reporting pending",
+      "baseline": 1,
+      "issues": [
+        {
+          "number": 27,
+          "points": 5,
+          "title": "[Safety] Build deterministic fault-injection scenario framework",
+          "state": "open",
+          "completed": false
+        },
+        {
+          "number": 31,
+          "points": 3,
+          "title": "[Scenario] Add a moving-person crossing benchmark",
+          "state": "open",
+          "completed": false
+        },
+        {
+          "number": 32,
+          "points": 2,
+          "title": "[Release] Produce CAREC Sim 0.1 evidence report",
+          "state": "open",
+          "completed": false
+        },
+        {
+          "number": 54,
+          "points": 1,
+          "title": "[Pilot] Export review observations as CSV",
+          "state": "open",
+          "completed": false
+        },
+        {
+          "number": 57,
+          "points": 1,
+          "title": "[Pilot] Add selectable, clearly authored accessibility sample scenarios",
+          "state": "open",
+          "completed": false
+        },
+        {
+          "number": 58,
+          "points": 2,
+          "title": "[Pilot] Document and validate the versioned JSON report contract",
+          "state": "open",
+          "completed": false
+        }
+      ]
     },
     {
       "deliverable": "Shared control",
       "weight": 15,
       "earned": 0,
-      "evidence": "Not implemented"
+      "evidence": "Not implemented",
+      "baseline": 0,
+      "issues": [
+        {
+          "number": 30,
+          "points": 5,
+          "title": "[Shared Control] Combine user intent with safety-filtered motion",
+          "state": "open",
+          "completed": false
+        }
+      ]
     },
     {
       "deliverable": "Supervised navigation",
       "weight": 10,
       "earned": 0,
-      "evidence": "Not implemented"
+      "evidence": "Not implemented",
+      "baseline": 0,
+      "issues": [
+        {
+          "number": 28,
+          "points": 4,
+          "title": "[Navigation] Establish mapping and localization baseline",
+          "state": "open",
+          "completed": false
+        },
+        {
+          "number": 29,
+          "points": 4,
+          "title": "[Navigation] Validate doorway, corridor, and blocked-route navigation",
+          "state": "open",
+          "completed": false
+        }
+      ]
     },
     {
       "deliverable": "Perception research",
       "weight": 5,
       "earned": 0,
-      "evidence": "New benchmark not established"
+      "evidence": "New benchmark not established",
+      "baseline": 0,
+      "issues": []
     },
     {
       "deliverable": "Hardware-in-the-loop validation",
       "weight": 5,
       "earned": 0,
-      "evidence": "Deferred"
+      "evidence": "Deferred",
+      "baseline": 0,
+      "issues": []
     },
     {
       "deliverable": "Controlled physical validation",
       "weight": 5,
       "earned": 0,
-      "evidence": "Deferred"
+      "evidence": "Deferred",
+      "baseline": 0,
+      "issues": []
     }
   ]
 }
