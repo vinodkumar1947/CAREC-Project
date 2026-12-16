@@ -9,7 +9,7 @@
 [![ROS 2 target: Jazzy](https://img.shields.io/badge/ROS%202%20target-Jazzy-22314E)](#target-simulation-stack)
 [![GitBook documentation](https://img.shields.io/badge/docs-GitBook-087F8C)](https://carec.gitbook.io/carec-docs)
 
-[Start Here](docs/08-contributors/start-here.md) · [Watch the demo](#simulation-demo) · [Quick start](#quick-start) · [Progress](#project-progress) · [Roadmap](ROADMAP.md) · [Contribute](#contributing) · [Project website](https://vinodtech.com/carec/)
+[Start Here](docs/08-contributors/start-here.md) · [**Engineering dashboard**](https://vinodkumar1947.github.io/CAREC-Project/) · [Watch the demo](#simulation-demo) · [Quick start](#quick-start) · [Progress](#project-progress) · [Roadmap](ROADMAP.md) · [Contribute](#contributing) · [Project website](https://vinodtech.com/carec/)
 
 How should a powered wheelchair respond when a sensor stops updating or an obstacle blocks the way? CAREC lets contributors explore these questions in a Python simulation and test how assistance can preserve the rider’s control.
 
@@ -47,8 +47,6 @@ python3 -m scripts.render_reference_demo
 
 <details>
 <summary>Explore the project vision</summary>
-
-[**Engineering dashboard**](https://vinodkumar1947.github.io/CAREC-Project/) · Replay three simulated stops, inspect reference test results and find open contributor tasks.
 
 ![CAREC vision: a wheelchair user, family member, therapist, and a matching digital-twin simulation](assets/readme/carec-vision.png)
 
