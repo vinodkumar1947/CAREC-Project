@@ -2,6 +2,8 @@
 
 ## Open-source, simulation-first ROS 2 autonomous wheelchair engineering
 
+[**Engineering dashboard**](https://vinodkumar1947.github.io/CAREC-Project/) · Replay three simulated stops, inspect reference test results and find open contributor tasks.
+
 ![CAREC vision: a wheelchair user, family member, therapist, and a matching digital-twin simulation](assets/readme/carec-vision.png)
 
 CAREC develops transparent, testable technology for safer and more independent powered-wheelchair mobility while preserving user control. The current engineering focus is a **simulation-first ROS 2 autonomy stack**: digital wheelchair modeling, manual and shared control, localization, navigation, perception, deterministic safety supervision, and reproducible scenario testing.
