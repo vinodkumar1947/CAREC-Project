@@ -18,5 +18,6 @@ ADRs record important, long-lived decisions without erasing alternatives. Copy [
 | [ADR-0006](ADR-0006-navigation-stack.md) | Navigation stack | Proposed |
 | [ADR-0007](ADR-0007-ai-inference-platform.md) | AI inference platform | Proposed |
 | [ADR-0008](ADR-0008-communication-architecture.md) | Communication architecture | Proposed |
+| [ADR-0009](ADR-0009-stable-ros-interfaces.md) | Stable CAREC ROS interfaces | Accepted |
 
-The earlier ADR numbering is preserved in repository history; the current ADR index uses four-digit identifiers.
+The historical ADR-001 under `docs/specifications/` is absent from this checkout. Its status is unverified. [ADR-0008](ADR-0008-communication-architecture.md) describes the current communications proposal.
