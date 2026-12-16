@@ -649,89 +649,15 @@
       ]
     }
   ],
-  "synced_at": "2026-12-16T16:27:21+00:00",
+  "synced_at": "2026-12-16T16:27:34+00:00",
   "history": [
     [
       "2026-11-21",
       5
     ]
   ],
-  "contributors": [
-    [
-      "vinodkumar1947",
-      6
-    ],
-    [
-      "sanjanachalageri",
-      3
-    ],
-    [
-      "Sanjanabarge",
-      2
-    ]
-  ],
-  "merges": [
-    {
-      "number": 71,
-      "title": "Keep all 33 dashboard results visible on narrow and wide screens",
-      "date": "2026-12-16T14:32:27Z",
-      "author": "vinodkumar1947"
-    },
-    {
-      "number": 38,
-      "title": "Remove pricing language from contributor documentation",
-      "date": "2026-11-22T02:54:38Z",
-      "author": "vinodkumar1947"
-    },
-    {
-      "number": 47,
-      "title": "docs: add Git and GitHub guide",
-      "date": "2026-11-18T02:06:13Z",
-      "author": "Sanjanabarge"
-    },
-    {
-      "number": 52,
-      "title": "feat: generate repository-backed project scorecard",
-      "date": "2026-11-18T02:05:44Z",
-      "author": "sanjanachalageri"
-    },
-    {
-      "number": 49,
-      "title": "docs: normalize README status links",
-      "date": "2026-11-18T02:02:49Z",
-      "author": "sanjanachalageri"
-    },
-    {
-      "number": 50,
-      "title": "[Docs] Validate CAREC Dev Container on Windows 11 + WSL2",
-      "date": "2026-11-18T02:02:15Z",
-      "author": "sanjanachalageri"
-    },
-    {
-      "number": 46,
-      "title": "docs: add contributor introduction",
-      "date": "2026-09-09T14:06:54Z",
-      "author": "Sanjanabarge"
-    },
-    {
-      "number": 45,
-      "title": "docs: define stable CAREC ROS interfaces (rebased)",
-      "date": "2026-09-01T19:03:37Z",
-      "author": "vinodkumar1947"
-    },
-    {
-      "number": 44,
-      "title": "chore: reset CAREC to simulation-first ROS 2 autonomy stack",
-      "date": "2026-09-01T18:08:24Z",
-      "author": "vinodkumar1947"
-    },
-    {
-      "number": 37,
-      "title": "CI: validate CAREC Dev Container baseline",
-      "date": "2026-08-29T17:55:15Z",
-      "author": "vinodkumar1947"
-    }
-  ],
+  "contributors": [],
+  "merges": [],
   "milestones": [
     {
       "number": 1,
