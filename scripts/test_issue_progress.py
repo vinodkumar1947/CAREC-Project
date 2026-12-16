@@ -2,6 +2,7 @@ import json
 import unittest
 from unittest.mock import patch
 
+from sync_point_labels import changes
 from issue_allocations import allocate, snapshot
 
 from sync_issue_progress import PLAN, STATUS, calculate, completed, unique_keys
@@ -11,6 +12,24 @@ class ProgressTests(unittest.TestCase):
     def setUp(self):
         self.status = json.loads(STATUS.read_text())
         self.plan = json.loads(PLAN.read_text(), object_pairs_hook=unique_keys)
+
+    def test_label_reconciliation(self):
+        issues = {1: self.issue(labels=["bug", "points: 1", "points: 3"]),
+                  2: self.issue(labels=["points: 2", "ready"]),
+                  3: self.issue(labels=["points: 5", "points: review"]),
+                  4: self.issue(labels=["difficulty:advanced"])}
+        target = {1: "points: 3", 2: "points: 4", 4: "points: 3"}
+        updates = list(changes(issues, target))
+        self.assertEqual(updates, [(1, "remove", "points: 1"), (2, "add", "points: 4"),
+                                   (2, "remove", "points: 2"), (3, "remove", "points: 5"),
+                                   (4, "add", "points: 3")])
+        for number, action, name in updates:
+            labels = issues[number]["labels"]
+            if action == "add":
+                labels.append({"name": name})
+            else:
+                labels.remove({"name": name})
+        self.assertEqual(list(changes(issues, target)), [])
 
     def test_real_plan(self):
         calculate(self.status, self.plan, lambda _: True)

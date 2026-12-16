@@ -12,7 +12,7 @@ on:
 
 permissions:
   contents: write
-  issues: read
+  issues: write
 
 concurrency:
   group: carec-scorecard
@@ -50,3 +50,7 @@ jobs:
             if git push origin HEAD:main; then exit 0; fi
           done
           exit 1
+      - name: Mirror assigned points on GitHub issues
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 scripts/sync_point_labels.py

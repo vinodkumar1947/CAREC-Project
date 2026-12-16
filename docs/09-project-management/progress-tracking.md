@@ -12,6 +12,13 @@ A PR earns credit only through completed issues. Multiple PRs closing the same
 issue earn its points once. A PR closing several scored issues earns each once.
 Reopening removes credit. Duplicate and not-planned closures earn zero.
 
+## Issue labels
+
+The sync workflow maintains one numeric label (for example, `points: 2`) on
+each estimated issue, including after closure. This shows the estimate before
+category caps. To change it, adjust the difficulty or the manual allocation.
+Editing the numeric label directly only lasts until the next sync.
+
 ## Automatic estimates
 
 For new issues after #59, use the normal Track and Difficulty fields. The workflow
