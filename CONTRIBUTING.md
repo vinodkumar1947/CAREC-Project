@@ -1,6 +1,6 @@
 # Contributing to CAREC
 
-CAREC welcomes simulation, robotics, navigation, vision, AI/ML, sensor fusion, firmware, hardware design, mobile, cloud, safety, testing, accessibility, research, and documentation contributions. Most work requires no hardware.
+CAREC is accepting contributions for simulation-only development: virtual wheelchair models and sensors, ROS 2 software, safety scenarios, testing, accessibility, research, and documentation. Work on physical hardware, embedded firmware, and device integration is outside the current scope.
 
 ## Start here
 
