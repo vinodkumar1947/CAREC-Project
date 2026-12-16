@@ -1,14 +1,18 @@
 # Contributing to CAREC
 
-CAREC welcomes simulation, robotics, navigation, vision, AI/ML, sensor fusion, firmware, hardware design, mobile, cloud, safety, testing, accessibility, research, and documentation contributions. Most work requires no hardware.
+CAREC is accepting contributions for simulation-only development: virtual wheelchair models and sensors, ROS 2 software, safety scenarios, testing, accessibility, research, and documentation. Work on physical hardware, embedded firmware, and device integration is outside the current scope.
 
 ## Start here
 
-1. Read the [vision](docs/01-project-overview/vision.md), [safety philosophy](docs/06-safety/safety-philosophy.md), and [getting-started guide](docs/08-contributors/getting-started.md).
-2. Run `./scripts/bootstrap.sh --check` and the tests named in your issue.
-3. Select an assigned or `status:ready` issue; ask before starting unscoped work.
-4. Create a short-lived branch: `feature/CARE-###`, `fix/CARE-###`, `research/CARE-###`, `docs/CARE-###`, or `simulation/CARE-###`.
-5. Open a focused pull request. Do not directly commit feature work to `main`.
+For the software-only contributor pilot, follow [Start Here](docs/08-contributors/start-here.md). After this policy is merged, ready, unassigned S0/S1 pilot tasks may be started after a public claim without waiting for a private introduction. Dependencies must be merged first; S2/S3 work retains existing review requirements. See the [operating model](docs/08-contributors/pilot/operating-model.md).
+
+For the regular contributor track, follow these steps.
+
+1. Read the [vision](docs/01-project-overview/vision.md) and [safety philosophy](docs/06-safety/safety-philosophy.md). Cohort members begin with a [documentation practice PR](docs/contributors/FIRST_CONTRIBUTION.md).
+2. Follow the [getting-started guide](docs/08-contributors/getting-started.md) to choose a task. Use your assignment or [browse ready, unassigned issues](https://github.com/vinodkumar1947/CAREC-Project/issues?q=is%3Aissue+is%3Aopen+label%3Aready+-label%3Ablocked+no%3Aassignee). Check recent comments and confirm the scope with the owner before starting unscoped work.
+3. Branch from current `main`. For the shared practice exercise, follow its per-contributor naming instructions. For regular work, use the [approved Git workflow](docs/08-contributors/git-workflow.md). Ask the owner for the CARE ID if the issue lists only a GitHub number.
+4. Run the [checks for your change](docs/08-contributors/getting-started.md#verify-your-change) and any additional checks named in your issue. Record commands, results and any checks you could not run.
+5. Open one focused pull request against `main` using the [PR template](.github/PULL_REQUEST_TEMPLATE.md). Link the issue and respond to review on the same branch.
 
 ## Definition of done
 

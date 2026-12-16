@@ -4,17 +4,21 @@ Status: Draft
 
 Owner: Project Maintainer
 
-Last Updated: 2026-09-01
+Last Updated: 2026-09-23
 
 Related ADRs: [Decision index](11-decisions/README.md)
 
+[**Engineering dashboard**](https://vinodkumar1947.github.io/CAREC-Project/) · Replay three simulated stops, inspect reference test results and find open contributor tasks.
+
 CAREC is an early-stage, **simulation-first ROS 2 autonomous wheelchair** project. Current engineering work focuses on the digital wheelchair, ROS 2 interfaces, manual/shared control, localization, navigation, perception, safety supervision, deterministic scenarios, and evidence-driven validation.
 
-Physical wheelchair hardware, embedded firmware, ESP-IDF, and device-specific prototypes are **not part of the current CAREC Sim milestone**.
+**Current work is simulation only.** Physical wheelchair hardware, embedded firmware, and device integration are outside the active scope.
 
 This repository is the engineering source of truth for the published CAREC GitBook. GitBook navigation is defined by [`SUMMARY.md`](SUMMARY.md); approved documentation changes originate through Git and follow the pull-request workflow.
 
 ## Start Here
+
+**New contributor? [Begin with the software-only contributor pilot](08-contributors/start-here.md).** Try the sample, select your track, and find a scoped task. This separate review workflow does not replace the simulation program.
 
 - [Vision](01-project-overview/vision.md), [goals](01-project-overview/goals.md), and [non-goals](01-project-overview/non-goals.md)
 - [Getting started](08-contributors/getting-started.md) and [first task](08-contributors/first-task.md)

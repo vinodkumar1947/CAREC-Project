@@ -41,7 +41,7 @@ jobs:
             python3 scripts/sync_issue_progress.py
             python3 scripts/generate_status.py
             python3 scripts/generate_status.py --check
-            git add evaluation/automatic-points.json evaluation/status.json docs/status/PROJECT_SCORECARD.md
+            git add assets/readme/project-progress.svg evaluation/automatic-points.json evaluation/status.json docs/status/PROJECT_SCORECARD.md
             if git diff --cached --quiet; then
               echo 'Scorecard already current.'
               exit 0

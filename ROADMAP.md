@@ -4,7 +4,7 @@ Status: Proposed
 
 Owner: Project Maintainer
 
-Last Updated: 2026-08-23
+Last Updated: 2026-12-15
 
 Related Issues: [Initial backlog](docs/09-project-management/initial-backlog.md)
 
@@ -12,9 +12,11 @@ Related ADRs: [Decision index](docs/11-decisions/README.md)
 
 No completion percentages are assigned without evidence. Advancement requires documented exit criteria and safety review.
 
-## Phase 0 — Foundation
+## Phase 0 — Reference Safety Foundation (current)
 
-Requirements, architecture, repository structure, simulation-platform selection, contributor workflow, and preliminary safety framework. **Current phase.**
+Active development and validation are simulation only. The [Python reference model](autonomy_ws/carec_simulation/core.py) implements deterministic motion and command checks. The [project scorecard](docs/status/PROJECT_SCORECARD.md) tracks earned progress and baseline scenarios. The [unit tests](tests/unit/test_reference_simulation.py) run without wheelchair hardware.
+
+The first proposed integration milestone, [M0 — CAREC Simulation Foundation](docs/09-project-management/milestones.md), spans the foundation, digital wheelchair and manual simulation phases. To reach M0, a contributor must be able to launch the wheelchair in a clean environment, drive it, observe simulated sensors, trigger a stop and reproduce the results in CI. Autonomous navigation is a later Phase 4 goal.
 
 ## Phase 1 — Digital Wheelchair
 
@@ -48,4 +50,6 @@ Real controllers/sensors against simulated scenarios, timing, watchdog, fault, a
 
 Owner-approved, unoccupied controlled testing followed only by separately authorized supervised user validation. Simulation results never substitute for these gates.
 
-The recommended first milestone is [M0 — CAREC Simulation Foundation](docs/09-project-management/milestones.md). Earlier twelve-week planning is retained in git history and the [migration report](docs/documentation-migration-report.md); dates must be re-baselined by the maintainer.
+## Planning history
+
+Earlier twelve-week planning is retained in git history and the [migration report](docs/documentation-migration-report.md); dates must be re-baselined by the maintainer.

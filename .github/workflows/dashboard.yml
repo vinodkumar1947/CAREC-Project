@@ -1,0 +1,70 @@
+name: Dashboard evidence
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  evidence:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install -r requirements-dev.txt
+      - run: python -m pytest tests/unit -v --junitxml=tests.xml
+      - run: python -m scripts.dashboard
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dashboard-evidence
+          path: evidence.json
+          if-no-files-found: error
+
+  publish:
+    needs: evidence
+    if: github.repository == 'vinodkumar1947/CAREC-Project' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    concurrency: dashboard-publish
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: gh-pages
+      - uses: actions/download-artifact@v4
+        with:
+          name: dashboard-evidence
+          path: ${{ runner.temp }}/dashboard
+      - name: Update only the public JSON feed
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          file="$RUNNER_TEMP/dashboard/evidence.json"
+          jq -e --arg sha "$GITHUB_SHA" --argjson run "$GITHUB_RUN_ID" \
+            '.revision == $sha and .run == $run' "$file" >/dev/null
+          # The progress workflow can add a scorecard-only commit during this run.
+          previous=$(jq -r .revision evidence.json)
+          status=$(gh api "repos/$GITHUB_REPOSITORY/compare/$previous...$GITHUB_SHA" --jq .status)
+          if [[ "$status" != ahead && "$status" != identical ]]; then
+            echo "Skipping obsolete or diverged revision $GITHUB_SHA"
+            exit 0
+          fi
+          cp "$file" evidence.json
+          git add -- evidence.json
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m "Refresh dashboard evidence for $GITHUB_SHA"
+          git push origin HEAD:gh-pages

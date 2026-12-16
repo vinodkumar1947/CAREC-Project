@@ -2,8 +2,8 @@
 
 Status: Preliminary
 Owner: Safety Workstream
-Last Updated: 2026-08-23
-Related Issues: CARE-036
+Last Updated: 2026-12-15
+Related Issues: CARE-036, #59
 Related ADRs: ADR-0003, ADR-0004
 
 This is preliminary engineering analysis only. Severity, probability, and residual risk scales are not yet approved.
@@ -22,3 +22,4 @@ This is preliminary engineering analysis only. Severity, probability, and residu
 | HAZ-010 | Battery/power failure | Brownout produces erratic control | TBD | TBD | TBD | Power monitoring; fail-safe controller behavior | Bench power-fault testing | Open |
 | HAZ-011 | Motor-controller failure | Controller ignores or misinterprets safe command | TBD | TBD | TBD | Model-specific adapter, feedback, independent stop | HIL before unoccupied integration | Open |
 | HAZ-012 | Unauthorized caregiver control | Remote actor issues a command | TBD | TBD | TBD | Authentication, consent, local priority, audit log | Security and integration tests | Open |
+| HAZ-013 | Unauthorized firmware update | An operational build permits an unintended network update | TBD | TBD | TBD | Disable network updates in operational builds | Review build configuration and verify update exclusion before any release | Proposed |
