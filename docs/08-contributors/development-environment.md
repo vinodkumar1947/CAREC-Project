@@ -147,7 +147,7 @@ Inside the CAREC Dev Container run:
 
 ```bash
 ./scripts/bootstrap.sh --check
-python3 -m pytest tests/obstacle_test.py tests/unit -v
+python3 -m pytest tests/unit -v
 ```
 
 Before a platform is advertised as fully supported for simulation, CAREC should also verify its standard headless simulator smoke test and record the result in CI or the platform-support documentation.

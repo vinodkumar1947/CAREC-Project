@@ -45,13 +45,19 @@ Physical wheelchair hardware is **not required** for the current milestone.
 
 Execution is tracked in GitHub Issues. Architecture decisions are recorded as ADRs before implementation.
 
+[Project dashboard and synthetic replay](https://carec.vinodtech.com/) · [Ready tasks](https://github.com/vinodkumar1947/CAREC-Project/issues?q=is%3Aopen+is%3Aissue+label%3Aready+-label%3Ablocked+no%3Aassignee)
+
 ## Quick start
 
+Run the Python reference model tests on macOS or Linux with Python 3.11+. ROS 2 and hardware are optional for this check. On Windows use WSL2.
+
 ```bash
-git clone <repository-url>
+git clone https://github.com/vinodkumar1947/CAREC-Project.git
 cd CAREC-Project
 ./scripts/bootstrap.sh --check
-python3 -m pytest tests/unit -v
+python3 -m venv .venv
+.venv/bin/python -m pip install pytest
+.venv/bin/python -m pytest tests/unit -v
 ```
 
 Then read [Getting Started](docs/08-contributors/getting-started.md), select a ready GitHub issue, create a branch, and submit a pull request. Do not commit feature work directly to `main`.

@@ -72,6 +72,26 @@ class ProgressTests(unittest.TestCase):
             dict(number=3, title="Third", state="closed", points=3, completed=False),
         ])
 
+    def test_support_and_availability(self):
+        auto = allocate({15: dict(self.issue(), body="")}, self.plan)
+        calculate(self.status, self.plan, lambda n: n == 15, auto)
+        self.assertEqual(self.status["overall_percent"], 5)
+        issue = dict(self.issue(labels=["ready"]), state="open", body="### Depends on\n\n#20 and #25\n### Outcome\n#30")
+        self.assertTrue(sync.issue_details(issue)["ready"])
+        self.assertEqual(sync.issue_details(issue)["dependencies"], [20, 25])
+        self.assertFalse(sync.issue_details(dict(issue, assignees=[{}]))["ready"])
+        issue["labels"].append({"name": "blocked"})
+        self.assertFalse(sync.issue_details(issue)["ready"])
+
+    def test_history_and_people(self):
+        state = {"progress": [], "overall_percent": 5}
+        merges = [dict(author="person", date="2026-01-01"), dict(author=None, date="2026-02-01")]
+        for value in (5, 5, 8, 5):
+            state["overall_percent"] = value
+            sync.dashboard(state, {}, merges, {})
+        self.assertEqual([v for _, v in state["history"]], [5, 8, 5])
+        self.assertEqual(state["contributors"], [("person", 1)])
+
     def test_real_plan(self):
         calculate(self.status, self.plan, lambda _: True)
         self.assertLessEqual(self.status["overall_percent"], 100)

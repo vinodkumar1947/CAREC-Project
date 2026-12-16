@@ -67,6 +67,9 @@ def generate() -> str:
 
     lines.extend([
         "",
+        "Supporting work keeps its GitHub estimates but earns no additional milestone credit. "
+        "See the support lists in `evaluation/issue-points.json`.",
+        "",
         "## Test state",
         "",
         f"- **Simulation regression:** `{status['simulation_regression']}`",

@@ -26,18 +26,30 @@ TRACKS = {
     "Shared control": ("shared control", "teleoperation"),
     "Supervised navigation": ("navigation", "mapping", "localization"),
     "Perception research": ("ai", "ai/ml", "vision", "perception"),
-    "Hardware-in-the-loop validation": ("hil", "hardware in the loop"),
+    "Hardware-in-the-loop validation": ("hil", "hardware in the loop", "hardware-in-the-loop"),
     "Controlled physical validation": ("physical validation",),
 }
 
 
-def snapshot():
+def snapshot(merged=None, milestones=None):
     pages = json.loads(subprocess.check_output([
         "gh", "api", "--paginate", "--slurp",
         f"repos/{REPO}/issues?state=all&per_page=100&sort=created&direction=asc",
     ]))
     if not pages or not all(isinstance(page, list) for page in pages):
         raise ValueError("Incomplete GitHub response")
+    for page in pages:
+        for item in page:
+            stamp = item.get("pull_request", {}).get("merged_at")
+            if merged is not None and stamp:
+                author = item.get("user") or {}
+                merged.append(dict(number=item["number"], title=item["title"], date=stamp,
+                                   author=author.get("login") if author.get("type") == "User" else None))
+            milestone = item.get("milestone")
+            if milestones is not None and milestone:
+                milestones[milestone["number"]] = dict(number=milestone["number"], title=milestone["title"],
+                                                       date=milestone.get("closed_at") or milestone["created_at"],
+                                                       state=milestone["state"])
     return {i["number"]: i for page in pages for i in page if "pull_request" not in i}
 
 

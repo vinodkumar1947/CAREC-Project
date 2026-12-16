@@ -24,6 +24,8 @@ The existing firmware prototype is tracked separately because it does not satisf
 | Hardware-in-the-loop validation | 5% | 0% | Deferred |
 | Controlled physical validation | 5% | 0% | Deferred |
 
+Supporting work keeps its GitHub estimates but earns no additional milestone credit. See the support lists in `evaluation/issue-points.json`.
+
 ## Test state
 
 - **Simulation regression:** `configured-reference-model`

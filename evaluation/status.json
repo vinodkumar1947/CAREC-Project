@@ -20,63 +20,127 @@
           "points": 1,
           "title": "[Foundation] Complete contributor practice pull request",
           "state": "open",
-          "completed": false
+          "completed": false,
+          "support": true,
+          "blocker": null,
+          "ready": true,
+          "blocked": false,
+          "starter": true,
+          "dependencies": [],
+          "closed_at": null
         },
         {
           "number": 16,
           "points": 3,
           "title": "[DevEx] Verify the ROS 2 development container on CPU-only computers",
           "state": "open",
-          "completed": false
+          "completed": false,
+          "blocker": null,
+          "ready": true,
+          "blocked": false,
+          "starter": false,
+          "dependencies": [],
+          "closed_at": null
         },
         {
           "number": 34,
           "points": 2,
           "title": "[DevEx] Validate CAREC Dev Container on Ubuntu 24.04",
           "state": "open",
-          "completed": false
+          "completed": false,
+          "blocker": null,
+          "ready": true,
+          "blocked": false,
+          "starter": true,
+          "dependencies": [],
+          "closed_at": null
         },
         {
           "number": 36,
           "points": 2,
           "title": "[DevEx] Validate CAREC Dev Container on macOS",
           "state": "open",
-          "completed": false
+          "completed": false,
+          "blocker": null,
+          "ready": true,
+          "blocked": false,
+          "starter": true,
+          "dependencies": [],
+          "closed_at": null
         },
         {
           "number": 41,
           "points": 1,
           "title": "[Project Sync] Keep main, issues, GitBook, Discord, and READMEs aligned",
           "state": "open",
-          "completed": false
+          "completed": false,
+          "support": true,
+          "blocker": null,
+          "ready": true,
+          "blocked": false,
+          "starter": false,
+          "dependencies": [],
+          "closed_at": null
         },
         {
           "number": 42,
           "points": 1,
           "title": "[DevEx] Configure GitHub-to-Discord project notifications",
           "state": "open",
-          "completed": false
+          "completed": false,
+          "support": true,
+          "blocker": "Discord integration credentials required",
+          "ready": false,
+          "blocked": true,
+          "starter": false,
+          "dependencies": [],
+          "closed_at": null
         },
         {
           "number": 53,
           "points": 1,
           "title": "[Pilot] Deliver hardware-free contributor onboarding and accessibility review starter",
           "state": "open",
-          "completed": false
+          "completed": false,
+          "support": true,
+          "blocker": null,
+          "ready": false,
+          "blocked": false,
+          "starter": false,
+          "dependencies": [],
+          "closed_at": null
         },
         {
           "number": 55,
           "points": 2,
           "title": "[Pilot] Add documented keyboard navigation for review observations",
           "state": "open",
-          "completed": false
+          "completed": false,
+          "support": true,
+          "blocker": null,
+          "ready": false,
+          "blocked": true,
+          "starter": false,
+          "dependencies": [
+            53
+          ],
+          "closed_at": null
         },
         {
           "number": 56,
           "points": 1,
           "title": "[Pilot] Introduce a translation dictionary with one reviewed sample locale",
           "state": "open",
-          "completed": false
+          "completed": false,
+          "support": true,
+          "blocker": null,
+          "ready": false,
+          "blocked": true,
+          "starter": false,
+          "dependencies": [
+            53
+          ],
+          "closed_at": null
         }
       ]
     },
@@ -92,35 +156,67 @@
           "points": 2,
           "title": "[Simulation] Scaffold the ROS 2 autonomy workspace",
           "state": "open",
-          "completed": false
+          "completed": false,
+          "blocker": null,
+          "ready": true,
+          "blocked": false,
+          "starter": false,
+          "dependencies": [],
+          "closed_at": null
         },
         {
           "number": 21,
           "points": 4,
           "title": "[Simulation] Model a configurable powered wheelchair digital twin",
           "state": "open",
-          "completed": false
+          "completed": false,
+          "blocker": null,
+          "ready": false,
+          "blocked": true,
+          "starter": false,
+          "dependencies": [
+            20
+          ],
+          "closed_at": null
         },
         {
           "number": 22,
           "points": 4,
           "title": "[Simulation] Add virtual odometry, IMU, depth, and LiDAR sensors",
           "state": "open",
-          "completed": false
+          "completed": false,
+          "blocker": null,
+          "ready": false,
+          "blocked": true,
+          "starter": false,
+          "dependencies": [],
+          "closed_at": null
         },
         {
           "number": 23,
           "points": 3,
           "title": "[Simulation] Create accessible apartment and corridor worlds",
           "state": "open",
-          "completed": false
+          "completed": false,
+          "blocker": null,
+          "ready": false,
+          "blocked": true,
+          "starter": true,
+          "dependencies": [],
+          "closed_at": null
         },
         {
           "number": 24,
           "points": 2,
           "title": "[Simulation] Add keyboard teleoperation and baseline telemetry",
           "state": "open",
-          "completed": false
+          "completed": false,
+          "blocker": null,
+          "ready": false,
+          "blocked": true,
+          "starter": true,
+          "dependencies": [],
+          "closed_at": null
         }
       ]
     },
@@ -136,35 +232,72 @@
           "points": 6,
           "title": "[Safety] Implement command timeout and motion-limit supervisor",
           "state": "open",
-          "completed": false
+          "completed": false,
+          "blocker": "Owner approval required",
+          "ready": false,
+          "blocked": true,
+          "starter": false,
+          "dependencies": [],
+          "closed_at": null
         },
         {
           "number": 26,
           "points": 6,
           "title": "[Safety] Configure footprint-aware collision monitoring",
           "state": "open",
-          "completed": false
+          "completed": false,
+          "blocker": null,
+          "ready": false,
+          "blocked": true,
+          "starter": false,
+          "dependencies": [],
+          "closed_at": null
         },
         {
           "number": 59,
           "points": 1,
           "title": "[Quality] Reconcile stale safety traceability paths and hazard evidence before release",
           "state": "open",
-          "completed": false
+          "completed": false,
+          "blocker": "Safety triage required",
+          "ready": false,
+          "blocked": true,
+          "starter": false,
+          "dependencies": [],
+          "closed_at": null
         },
         {
           "number": 72,
           "points": 3,
           "title": "[Safety] Verify latched emergency stop and deliberate restart in simulation",
           "state": "open",
-          "completed": false
+          "completed": false,
+          "blocker": null,
+          "ready": false,
+          "blocked": true,
+          "starter": false,
+          "dependencies": [
+            20,
+            25,
+            27
+          ],
+          "closed_at": null
         },
         {
           "number": 73,
           "points": 3,
           "title": "[Safety] Audit command ownership and fail-closed startup in the simulated ROS graph",
           "state": "open",
-          "completed": false
+          "completed": false,
+          "blocker": null,
+          "ready": false,
+          "blocked": true,
+          "starter": false,
+          "dependencies": [
+            20,
+            25
+          ],
+          "closed_at": null
         }
       ]
     },
@@ -180,42 +313,84 @@
           "points": 5,
           "title": "[Safety] Build deterministic fault-injection scenario framework",
           "state": "open",
-          "completed": false
+          "completed": false,
+          "blocker": null,
+          "ready": false,
+          "blocked": true,
+          "starter": false,
+          "dependencies": [],
+          "closed_at": null
         },
         {
           "number": 31,
           "points": 3,
           "title": "[Scenario] Add a moving-person crossing benchmark",
           "state": "open",
-          "completed": false
+          "completed": false,
+          "blocker": null,
+          "ready": false,
+          "blocked": true,
+          "starter": false,
+          "dependencies": [],
+          "closed_at": null
         },
         {
           "number": 32,
           "points": 2,
           "title": "[Release] Produce CAREC Sim 0.1 evidence report",
           "state": "open",
-          "completed": false
+          "completed": false,
+          "blocker": null,
+          "ready": false,
+          "blocked": true,
+          "starter": false,
+          "dependencies": [],
+          "closed_at": null
         },
         {
           "number": 54,
           "points": 1,
           "title": "[Pilot] Export review observations as CSV",
           "state": "open",
-          "completed": false
+          "completed": false,
+          "blocker": null,
+          "ready": false,
+          "blocked": true,
+          "starter": false,
+          "dependencies": [
+            53
+          ],
+          "closed_at": null
         },
         {
           "number": 57,
           "points": 1,
           "title": "[Pilot] Add selectable, clearly authored accessibility sample scenarios",
           "state": "open",
-          "completed": false
+          "completed": false,
+          "blocker": null,
+          "ready": false,
+          "blocked": true,
+          "starter": false,
+          "dependencies": [
+            53
+          ],
+          "closed_at": null
         },
         {
           "number": 58,
           "points": 2,
           "title": "[Pilot] Document and validate the versioned JSON report contract",
           "state": "open",
-          "completed": false
+          "completed": false,
+          "blocker": null,
+          "ready": false,
+          "blocked": true,
+          "starter": false,
+          "dependencies": [
+            53
+          ],
+          "closed_at": null
         }
       ]
     },
@@ -231,35 +406,77 @@
           "points": 5,
           "title": "[Shared Control] Combine user intent with safety-filtered motion",
           "state": "open",
-          "completed": false
+          "completed": false,
+          "blocker": "Owner approval required",
+          "ready": false,
+          "blocked": true,
+          "starter": false,
+          "dependencies": [],
+          "closed_at": null
         },
         {
           "number": 74,
           "points": 2,
           "title": "[Shared Control] Build a synthetic input replay set for shared control",
           "state": "open",
-          "completed": false
+          "completed": false,
+          "blocker": null,
+          "ready": false,
+          "blocked": true,
+          "starter": false,
+          "dependencies": [
+            24
+          ],
+          "closed_at": null
         },
         {
           "number": 75,
           "points": 3,
           "title": "[Shared Control] Evaluate adjustable input deadbands and smoothing on replayed intent",
           "state": "open",
-          "completed": false
+          "completed": false,
+          "blocker": null,
+          "ready": false,
+          "blocked": true,
+          "starter": false,
+          "dependencies": [
+            30,
+            74
+          ],
+          "closed_at": null
         },
         {
           "number": 76,
           "points": 3,
           "title": "[Shared Control] Benchmark assisted doorway alignment against manual steering",
           "state": "open",
-          "completed": false
+          "completed": false,
+          "blocker": null,
+          "ready": false,
+          "blocked": true,
+          "starter": false,
+          "dependencies": [
+            23,
+            26,
+            30,
+            74
+          ],
+          "closed_at": null
         },
         {
           "number": 77,
           "points": 2,
           "title": "[Shared Control] Test accessible intervention explanations with synthetic replays",
           "state": "open",
-          "completed": false
+          "completed": false,
+          "blocker": null,
+          "ready": false,
+          "blocked": true,
+          "starter": false,
+          "dependencies": [
+            30
+          ],
+          "closed_at": null
         }
       ]
     },
@@ -275,21 +492,42 @@
           "points": 4,
           "title": "[Navigation] Establish mapping and localization baseline",
           "state": "open",
-          "completed": false
+          "completed": false,
+          "blocker": null,
+          "ready": false,
+          "blocked": true,
+          "starter": false,
+          "dependencies": [],
+          "closed_at": null
         },
         {
           "number": 29,
           "points": 4,
           "title": "[Navigation] Validate doorway, corridor, and blocked-route navigation",
           "state": "open",
-          "completed": false
+          "completed": false,
+          "blocker": null,
+          "ready": false,
+          "blocked": true,
+          "starter": false,
+          "dependencies": [],
+          "closed_at": null
         },
         {
           "number": 78,
           "points": 2,
           "title": "[Navigation] Verify goal cancellation and replacement during supervised navigation",
           "state": "open",
-          "completed": false
+          "completed": false,
+          "blocker": null,
+          "ready": false,
+          "blocked": true,
+          "starter": false,
+          "dependencies": [
+            28,
+            29
+          ],
+          "closed_at": null
         }
       ]
     },
@@ -305,14 +543,31 @@
           "points": 2,
           "title": "[Perception] Create a versioned synthetic doorway and pedestrian benchmark",
           "state": "open",
-          "completed": false
+          "completed": false,
+          "blocker": null,
+          "ready": false,
+          "blocked": true,
+          "starter": false,
+          "dependencies": [
+            22,
+            23
+          ],
+          "closed_at": null
         },
         {
           "number": 80,
           "points": 3,
           "title": "[Perception] Measure offline perception errors and uncertainty on held-out scenes",
           "state": "open",
-          "completed": false
+          "completed": false,
+          "blocker": null,
+          "ready": false,
+          "blocked": true,
+          "starter": false,
+          "dependencies": [
+            79
+          ],
+          "closed_at": null
         }
       ]
     },
@@ -328,14 +583,29 @@
           "points": 2,
           "title": "[HIL] Qualify timestamp and interface evidence for a future HIL bench",
           "state": "open",
-          "completed": false
+          "completed": false,
+          "blocker": "Phase 6 evidence and approved bench required",
+          "ready": false,
+          "blocked": true,
+          "starter": false,
+          "dependencies": [],
+          "closed_at": null
         },
         {
           "number": 82,
           "points": 3,
           "title": "[HIL] Review HIL fault responses against the simulation evidence",
           "state": "open",
-          "completed": false
+          "completed": false,
+          "blocker": null,
+          "ready": false,
+          "blocked": true,
+          "starter": false,
+          "dependencies": [
+            27,
+            81
+          ],
+          "closed_at": null
         }
       ]
     },
@@ -351,17 +621,481 @@
           "points": 2,
           "title": "[Physical Validation] Verify readiness evidence for controlled unoccupied validation",
           "state": "open",
-          "completed": false
+          "completed": false,
+          "blocker": null,
+          "ready": false,
+          "blocked": true,
+          "starter": false,
+          "dependencies": [
+            82
+          ],
+          "closed_at": null
         },
         {
           "number": 84,
           "points": 3,
           "title": "[Physical Validation] Audit controlled unoccupied validation results against approved criteria",
           "state": "open",
-          "completed": false
+          "completed": false,
+          "blocker": null,
+          "ready": false,
+          "blocked": true,
+          "starter": false,
+          "dependencies": [
+            83
+          ],
+          "closed_at": null
         }
       ]
     }
   ],
-  "synced_at": "2026-12-16T15:42:03+00:00"
+  "synced_at": "2026-12-16T16:27:21+00:00",
+  "history": [
+    [
+      "2026-11-21",
+      5
+    ]
+  ],
+  "contributors": [
+    [
+      "vinodkumar1947",
+      6
+    ],
+    [
+      "sanjanachalageri",
+      3
+    ],
+    [
+      "Sanjanabarge",
+      2
+    ]
+  ],
+  "merges": [
+    {
+      "number": 71,
+      "title": "Keep all 33 dashboard results visible on narrow and wide screens",
+      "date": "2026-12-16T14:32:27Z",
+      "author": "vinodkumar1947"
+    },
+    {
+      "number": 38,
+      "title": "Remove pricing language from contributor documentation",
+      "date": "2026-11-22T02:54:38Z",
+      "author": "vinodkumar1947"
+    },
+    {
+      "number": 47,
+      "title": "docs: add Git and GitHub guide",
+      "date": "2026-11-18T02:06:13Z",
+      "author": "Sanjanabarge"
+    },
+    {
+      "number": 52,
+      "title": "feat: generate repository-backed project scorecard",
+      "date": "2026-11-18T02:05:44Z",
+      "author": "sanjanachalageri"
+    },
+    {
+      "number": 49,
+      "title": "docs: normalize README status links",
+      "date": "2026-11-18T02:02:49Z",
+      "author": "sanjanachalageri"
+    },
+    {
+      "number": 50,
+      "title": "[Docs] Validate CAREC Dev Container on Windows 11 + WSL2",
+      "date": "2026-11-18T02:02:15Z",
+      "author": "sanjanachalageri"
+    },
+    {
+      "number": 46,
+      "title": "docs: add contributor introduction",
+      "date": "2026-09-09T14:06:54Z",
+      "author": "Sanjanabarge"
+    },
+    {
+      "number": 45,
+      "title": "docs: define stable CAREC ROS interfaces (rebased)",
+      "date": "2026-09-01T19:03:37Z",
+      "author": "vinodkumar1947"
+    },
+    {
+      "number": 44,
+      "title": "chore: reset CAREC to simulation-first ROS 2 autonomy stack",
+      "date": "2026-09-01T18:08:24Z",
+      "author": "vinodkumar1947"
+    },
+    {
+      "number": 37,
+      "title": "CI: validate CAREC Dev Container baseline",
+      "date": "2026-08-29T17:55:15Z",
+      "author": "vinodkumar1947"
+    }
+  ],
+  "milestones": [
+    {
+      "number": 1,
+      "title": "Week 1-2: Hardware Setup",
+      "date": "2026-08-22T22:09:28Z",
+      "state": "closed"
+    },
+    {
+      "number": 2,
+      "title": "Week 3-4: Custom Firmware",
+      "date": "2026-08-22T22:09:28Z",
+      "state": "closed"
+    },
+    {
+      "number": 3,
+      "title": "Week 5-8: LLM + OTA",
+      "date": "2026-08-22T22:09:29Z",
+      "state": "closed"
+    },
+    {
+      "number": 4,
+      "title": "Week 9-12: Hardening",
+      "date": "2026-08-22T22:09:29Z",
+      "state": "closed"
+    },
+    {
+      "number": 5,
+      "title": "M1: Contribution Foundation",
+      "date": "2026-08-22T22:11:01Z",
+      "state": "open"
+    },
+    {
+      "number": 6,
+      "title": "M2: Digital Wheelchair",
+      "date": "2026-08-22T22:11:01Z",
+      "state": "open"
+    },
+    {
+      "number": 7,
+      "title": "M3: Safety Kernel",
+      "date": "2026-08-22T22:11:01Z",
+      "state": "open"
+    },
+    {
+      "number": 8,
+      "title": "M4: Navigation Baseline",
+      "date": "2026-08-22T22:11:02Z",
+      "state": "open"
+    },
+    {
+      "number": 9,
+      "title": "M5: CAREC Sim 0.1",
+      "date": "2026-08-22T22:11:02Z",
+      "state": "open"
+    }
+  ],
+  "docs": [
+    [
+      "Documentation Home",
+      "README.md"
+    ],
+    [
+      "Vision",
+      "01-project-overview/vision.md"
+    ],
+    [
+      "Problem Statement",
+      "01-project-overview/problem-statement.md"
+    ],
+    [
+      "Goals",
+      "01-project-overview/goals.md"
+    ],
+    [
+      "Non-goals",
+      "01-project-overview/non-goals.md"
+    ],
+    [
+      "Use Cases",
+      "01-project-overview/use-cases.md"
+    ],
+    [
+      "Terminology",
+      "01-project-overview/terminology.md"
+    ],
+    [
+      "Requirements Overview",
+      "02-product-requirements/README.md"
+    ],
+    [
+      "Level 1 — Manual Drive",
+      "02-product-requirements/manual-drive.md"
+    ],
+    [
+      "Level 2 — Assisted Drive",
+      "02-product-requirements/assisted-drive.md"
+    ],
+    [
+      "Level 3 — Autonomous Drive",
+      "02-product-requirements/autonomous-drive.md"
+    ],
+    [
+      "Obstacle Avoidance",
+      "02-product-requirements/obstacle-avoidance.md"
+    ],
+    [
+      "Navigation",
+      "02-product-requirements/navigation.md"
+    ],
+    [
+      "Emergency Stop",
+      "02-product-requirements/emergency-stop.md"
+    ],
+    [
+      "Caregiver Control",
+      "02-product-requirements/caregiver-control.md"
+    ],
+    [
+      "Accessibility",
+      "02-product-requirements/accessibility.md"
+    ],
+    [
+      "Safety Requirements",
+      "02-product-requirements/safety-requirements.md"
+    ],
+    [
+      "Architecture Overview",
+      "03-system-architecture/README.md"
+    ],
+    [
+      "High-level Architecture",
+      "03-system-architecture/high-level-architecture.md"
+    ],
+    [
+      "Software Architecture",
+      "03-system-architecture/software-architecture.md"
+    ],
+    [
+      "ROS 2 Architecture",
+      "03-system-architecture/ros2-architecture.md"
+    ],
+    [
+      "Sensor Architecture",
+      "03-system-architecture/sensor-architecture.md"
+    ],
+    [
+      "AI Architecture",
+      "03-system-architecture/ai-architecture.md"
+    ],
+    [
+      "Interfaces",
+      "03-system-architecture/interfaces.md"
+    ],
+    [
+      "Data Flow",
+      "03-system-architecture/data-flow.md"
+    ],
+    [
+      "Communications",
+      "03-system-architecture/communications.md"
+    ],
+    [
+      "Simulation Overview",
+      "04-simulation/README.md"
+    ],
+    [
+      "Simulation Strategy",
+      "04-simulation/simulation-strategy.md"
+    ],
+    [
+      "Simulator Selection",
+      "04-simulation/simulator-selection.md"
+    ],
+    [
+      "Wheelchair Model",
+      "04-simulation/wheelchair-model.md"
+    ],
+    [
+      "Sensor Simulation",
+      "04-simulation/sensor-simulation.md"
+    ],
+    [
+      "Environment Models",
+      "04-simulation/environment-models.md"
+    ],
+    [
+      "Simulation Test Cases",
+      "04-simulation/simulation-test-cases.md"
+    ],
+    [
+      "Autonomous Navigation",
+      "04-simulation/autonomous-navigation.md"
+    ],
+    [
+      "ROS 2",
+      "05-engineering/ros2.md"
+    ],
+    [
+      "Navigation",
+      "05-engineering/navigation.md"
+    ],
+    [
+      "Computer Vision",
+      "05-engineering/computer-vision.md"
+    ],
+    [
+      "AI and ML",
+      "05-engineering/ai-ml.md"
+    ],
+    [
+      "Sensor Fusion",
+      "05-engineering/sensor-fusion.md"
+    ],
+    [
+      "Safety Overview",
+      "06-safety/README.md"
+    ],
+    [
+      "Safety Philosophy",
+      "06-safety/safety-philosophy.md"
+    ],
+    [
+      "Hazard Analysis",
+      "06-safety/hazard-analysis.md"
+    ],
+    [
+      "Risk Register",
+      "06-safety/risk-register.md"
+    ],
+    [
+      "Failure Modes",
+      "06-safety/failure-modes.md"
+    ],
+    [
+      "Emergency Behavior",
+      "06-safety/emergency-behavior.md"
+    ],
+    [
+      "AI Safety",
+      "06-safety/ai-safety.md"
+    ],
+    [
+      "Safety Validation",
+      "06-safety/safety-validation.md"
+    ],
+    [
+      "Testing Strategy",
+      "07-testing/testing-strategy.md"
+    ],
+    [
+      "Unit Testing",
+      "07-testing/unit-testing.md"
+    ],
+    [
+      "Integration Testing",
+      "07-testing/integration-testing.md"
+    ],
+    [
+      "Simulation Testing",
+      "07-testing/simulation-testing.md"
+    ],
+    [
+      "System Testing",
+      "07-testing/system-testing.md"
+    ],
+    [
+      "Acceptance Testing",
+      "07-testing/acceptance-testing.md"
+    ],
+    [
+      "Getting Started",
+      "08-contributors/getting-started.md"
+    ],
+    [
+      "First Task",
+      "08-contributors/first-task.md"
+    ],
+    [
+      "Development Environment",
+      "08-contributors/development-environment.md"
+    ],
+    [
+      "Contributor Roles",
+      "08-contributors/contributor-roles.md"
+    ],
+    [
+      "Git Workflow",
+      "08-contributors/git-workflow.md"
+    ],
+    [
+      "Issue Workflow",
+      "08-contributors/issue-workflow.md"
+    ],
+    [
+      "Pull-request Process",
+      "08-contributors/pull-request-process.md"
+    ],
+    [
+      "Coding Standards",
+      "08-contributors/coding-standards.md"
+    ],
+    [
+      "Initial Backlog",
+      "09-project-management/initial-backlog.md"
+    ],
+    [
+      "Milestones",
+      "09-project-management/milestones.md"
+    ],
+    [
+      "Task Management",
+      "09-project-management/task-management.md"
+    ],
+    [
+      "Progress Tracking",
+      "09-project-management/progress-tracking.md"
+    ],
+    [
+      "Weekly Process",
+      "09-project-management/weekly-process.md"
+    ],
+    [
+      "Release Process",
+      "09-project-management/release-process.md"
+    ],
+    [
+      "Meetings",
+      "10-meetings/README.md"
+    ],
+    [
+      "Meeting Template",
+      "10-meetings/meeting-template.md"
+    ],
+    [
+      "Architecture Decisions",
+      "11-decisions/README.md"
+    ],
+    [
+      "Research",
+      "12-research/README.md"
+    ],
+    [
+      "Research Papers",
+      "12-research/research-papers.md"
+    ],
+    [
+      "Related Projects",
+      "12-research/related-projects.md"
+    ],
+    [
+      "Commercial Wheelchairs",
+      "12-research/commercial-wheelchairs.md"
+    ],
+    [
+      "Autonomous Mobility Research",
+      "12-research/autonomous-mobility.md"
+    ],
+    [
+      "Requirements Traceability",
+      "traceability.md"
+    ],
+    [
+      "Project Scorecard",
+      "status/PROJECT_SCORECARD.md"
+    ]
+  ]
 }
