@@ -333,7 +333,7 @@
         {
           "number": 82,
           "points": 3,
-          "title": "[HIL] Review HIL fault responses against the simulation evidence",
+          "title": "[HIL] Review HIL fault responses against simulation evidence",
           "state": "open",
           "completed": false
         }
