@@ -153,6 +153,14 @@ python3 -m pytest tests/unit -v
 
 Before a platform is advertised as fully supported for simulation, CAREC should also verify its standard headless simulator smoke test and record the result in CI or the platform-support documentation.
 
+### Reproduce the container smoke test
+
+From the repository root inside the CAREC container, run `bash .devcontainer/smoke.sh` and then `python3 -m pytest tests/unit -v`. The bootstrap check alone only checks prerequisites.
+
+The smoke test checks the unprivileged account, writable home, Jazzy node initialization, colcon, robotics packages and a short server-only Gazebo run using a local empty world. A timeout fails the check. CI runs the smoke test and unit suite with networking disabled and the checkout mounted read-only. See the [workflow runs](https://github.com/vinodkumar1947/CAREC-Project/actions/workflows/devcontainer.yml) for logs and the runner architecture, memory and image build time.
+
+These checks cover the container toolchain. A wheelchair launch, graphical display, hardware and host-specific VS Code setup still need separate evidence.
+
 ## Support policy
 
 | Host | Code / unit tests | Headless CAREC | Gazebo/RViz GUI | Hardware/HIL | Isaac Sim |
