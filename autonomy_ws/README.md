@@ -1,24 +1,22 @@
 # CAREC Autonomy Workspace
 
-This directory will contain the ROS 2 simulation-first autonomy stack. It currently records the workspace boundary only; no ROS package is considered implemented yet.
+The workspace contains the ROS 2 package scaffold for CAREC simulation. The [accepted ROS interface ADR](../docs/11-decisions/ADR-0009-stable-ros-interfaces.md) defines command ownership, health, and stop behavior.
 
-## Current gate
+## Build and verify
 
-Package scaffolding is intentionally blocked until [issue #17](https://github.com/vinodkumar1947/CAREC-Project/issues/17) approves the stable ROS interfaces and safety boundary. [Issue #20](https://github.com/vinodkumar1947/CAREC-Project/issues/20) then creates the workspace packages and CI build.
-
-Planned responsibilities are documented in the [autonomy architecture](../docs/03-system-architecture/high-level-architecture.md).
-
-## Contributor environment
-
-Open the repository in its development container and run:
+In a ROS 2 Jazzy shell with colcon installed, run the following from the repository root:
 
 ```bash
-./scripts/bootstrap.sh --check
+source /opt/ros/jazzy/setup.bash
+cd autonomy_ws
+colcon build --base-paths src
+source install/setup.bash
+ros2 launch carec_bringup workspace_smoke.launch.py
 ```
 
-The baseline environment provides ROS 2 Jazzy, Gazebo integration, Nav2, SLAM Toolbox, C++ tools, and Python test tools.
+Expect the process to log `CAREC_WORKSPACE_SMOKE_OK` and exit. It exchanges a typed stop-intent message on a private test topic. Virtual wheelchair geometry, Gazebo worlds, and command handling are subsequent deliverables. See [workspace issue #20](https://github.com/vinodkumar1947/CAREC-Project/issues/20).
 
-## Planned package boundaries
+## Package boundaries
 
 ```text
 carec_interfaces      stable messages, services, actions, and reason codes

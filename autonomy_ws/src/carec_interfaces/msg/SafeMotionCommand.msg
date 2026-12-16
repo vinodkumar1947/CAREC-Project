@@ -1,0 +1,4 @@
+builtin_interfaces/Time stamp
+builtin_interfaces/Duration valid_for
+float64 linear_mps
+float64 angular_rps
