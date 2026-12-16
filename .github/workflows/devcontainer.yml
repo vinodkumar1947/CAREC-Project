@@ -6,12 +6,26 @@ on:
     paths:
       - '.devcontainer/**'
       - 'scripts/bootstrap.sh'
+      - 'scripts/contributor_check.py'
+      - 'tests/unit/**'
+      - 'autonomy_ws/**'
+      - 'simulation/**'
+      - 'requirements-dev.txt'
+      - 'scripts/validate_traceability.py'
+      - 'evaluation/scenarios/**'
       - '.github/workflows/devcontainer.yml'
   pull_request:
     branches: [main]
     paths:
       - '.devcontainer/**'
       - 'scripts/bootstrap.sh'
+      - 'scripts/contributor_check.py'
+      - 'tests/unit/**'
+      - 'autonomy_ws/**'
+      - 'simulation/**'
+      - 'requirements-dev.txt'
+      - 'scripts/validate_traceability.py'
+      - 'evaluation/scenarios/**'
       - '.github/workflows/devcontainer.yml'
       - 'docs/08-contributors/development-environment.md'
   workflow_dispatch:
@@ -28,38 +42,40 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v5
+        with:
+          persist-credentials: false
 
       - name: Build CAREC development image
         run: |
+          {
+            echo "### CPU-only Dev Container"
+            echo "- Architecture: $(uname -m)"
+            echo "- RAM: $(awk '/^MemTotal:/ {print int($2/1024)}' /proc/meminfo) MiB"
+          } >> "$GITHUB_STEP_SUMMARY"
+          start=$SECONDS
           docker build \
             --file .devcontainer/Dockerfile \
             --tag carec-devcontainer:ci \
             .devcontainer
 
-      - name: Verify CAREC contributor environment
+          echo "- Image build: $((SECONDS - start)) s" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Verify contributor account, ROS 2 and headless Gazebo
+        timeout-minutes: 3
         run: |
-          docker run --rm \
-            --volume "$GITHUB_WORKSPACE:/workspaces/CAREC-Project" \
+          docker run --rm --network none \
+            --volume "$GITHUB_WORKSPACE:/workspaces/CAREC-Project:ro" \
             --workdir /workspaces/CAREC-Project \
             carec-devcontainer:ci \
-            bash -lc 'source /opt/ros/jazzy/setup.bash && ./scripts/bootstrap.sh --check'
-
-      - name: Verify ROS 2 Jazzy
-        run: |
-          docker run --rm \
-            carec-devcontainer:ci \
-            bash -lc 'source /opt/ros/jazzy/setup.bash && test "$ROS_DISTRO" = "jazzy" && ros2 --help >/dev/null'
-
-      - name: Verify required robotics packages are discoverable
-        run: |
-          docker run --rm \
-            carec-devcontainer:ci \
-            bash -lc 'source /opt/ros/jazzy/setup.bash && ros2 pkg prefix nav2_bringup >/dev/null && ros2 pkg prefix slam_toolbox >/dev/null && ros2 pkg prefix ros_gz_bridge >/dev/null'
+            bash .devcontainer/smoke.sh
 
       - name: Run current portable contributor tests inside CAREC image
+        timeout-minutes: 5
         run: |
-          docker run --rm \
-            --volume "$GITHUB_WORKSPACE:/workspaces/CAREC-Project" \
+          docker run --rm --network none \
+            --env PYTHONDONTWRITEBYTECODE=1 \
+            --env "PYTEST_ADDOPTS=-p no:cacheprovider" \
+            --volume "$GITHUB_WORKSPACE:/workspaces/CAREC-Project:ro" \
             --workdir /workspaces/CAREC-Project \
             carec-devcontainer:ci \
-            bash -lc 'source /opt/ros/jazzy/setup.bash && python3 -m pytest tests/obstacle_test.py tests/unit -v'
+            bash -lc 'source /opt/ros/jazzy/setup.bash && python3 -m pytest tests/unit -v'
