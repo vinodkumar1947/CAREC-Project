@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CAREC • Engineering dashboard</title>
+<meta name="description" content="Explore powered wheelchair simulation, reference model tests and open engineering tasks for CAREC.">
+<link rel="stylesheet" href="style.css">
+<script defer src="data.js"></script><script defer src="app.js"></script>
+</head>
+<body>
+<a href="#main" class="skip">Skip to dashboard</a>
+<header><div class="wrap top">
+<a class="brand" href="#main"><svg aria-hidden="true" width="36" height="36" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="5"><path d="M34 12a16 16 0 1 0 0 16M36 20H18"/><circle cx="19" cy="20" r="6" fill="currentColor"/></svg>CAREC</a>
+<nav aria-label="Dashboard"><a href="#simulation">Simulation</a><a href="#evidence">Tests</a><a href="#architecture">Architecture</a><a href="#milestones">Milestones</a><a href="#contribute">Contribute</a></nav>
+<a class="repo" href="https://github.com/vinodkumar1947/CAREC-Project">GitHub ↗</a></div></header>
+<main class="wrap" id="main">
+<div class="intro"><div><div class="eyebrow">Powered wheelchair research</div>
+<h1>Engineering dashboard</h1>
+<p>Explore how the Python reference model responds to obstacles and sensor faults.</p></div>
+<a class="guide" href="https://carec.gitbook.io/carec-docs/documentation">Documentation ↗</a></div>
+<div class="overview">
+<section id="simulation">
+<div class="row"><h2>Simulation replay</h2><select id="mode" aria-label="Simulation scenario"></select></div>
+<svg id="scene" viewBox="0 0 660 226" role="img" aria-label="Side view of a simulated powered wheelchair on a distance scale. Use the timeline below to inspect its motion.">
+<defs>
+<pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#34465a"/></pattern>
+<pattern id="stripe" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(38)"><rect width="12" height="12" fill="#ffb66e"/><path stroke="#513830" stroke-width="10" d="M0 0V12"/></pattern>
+<g id="rim"><circle r="38" fill="#132032" stroke="#d9e9ed" stroke-width="5"/><circle r="30" fill="none" stroke="#87a3b7" stroke-width="2"/><path d="M-30 0H30M0 -30V30M-21-21L21 21M21-21L-21 21" stroke="#86a0b3" stroke-width="2"/><circle r="10" fill="#68e2bc"/><circle r="4" fill="#183042"/></g>
+</defs>
+<rect width="660" height="190" fill="url(#dots)"/>
+<g font-family="monospace" font-size="14" fill="#c4d2de">
+<path d="M0 186H660" stroke="#7892a9" stroke-width="2"/><g id="marks"></g>
+<path id="trail" stroke="#68e2bc" stroke-width="4"/>
+<g id="barrier"><rect x="437" y="77" width="28" height="108" rx="4" fill="url(#stripe)"/><path id="range" stroke="#ffbb76" stroke-dasharray="6 5" stroke-width="2"/><text id="gap" text-anchor="middle" y="143" fill="#ffcf98"></text><text x="476" y="96" fill="#ffcf98">Obstacle</text></g>
+<g id="chair">
+<path d="M-148 57h25l14 74h62l23 32h24" fill="none" stroke="#e6f3f6" stroke-width="6" stroke-linejoin="round"/>
+<path d="M-119 53l12 69h62M-110 95h56" fill="none" stroke="#68e2bc" stroke-width="12" stroke-linecap="round"/>
+<path d="M-59 120V94l12-3v-9M-109 148h46l12 20" fill="none" stroke="#aec2d2" stroke-width="5"/>
+<rect x="-92" y="135" width="32" height="22" rx="4" fill="#6c8ba1"/><rect x="-53" y="77" width="13" height="7" rx="3" fill="#68e2bc"/>
+<g transform="translate(-112 145)"><use id="wheel" href="#rim"/></g><g transform="translate(-49 171) scale(.36)"><use id="caster" href="#rim"/></g>
+<circle cx="0" cy="163" r="5" fill="#68e2bc"/></g>
+</g></svg>
+<div class="telemetry"><div>Output speed<strong id="speed"></strong></div><div>Distance<strong id="distance"></strong></div><div>Supervisor<strong id="reason"></strong></div></div>
+<div class="controls"><button id="play" aria-label="Play simulation">▶</button><input type="range" min="0" max="80" value="0" id="time" aria-label="Replay time"><span id="clock"></span><button id="reset" aria-label="Reset simulation">↺</button></div>
+<p id="explain" aria-live="polite"></p>
+</section>
+<section id="progress" class="panel">
+<div class="row"><h2>Project progress</h2><a data-path="blob/main/docs/status/PROJECT_SCORECARD.md">Scorecard ↗</a></div>
+<div class="percent"><b id="pct"></b><span id="phase"></span></div>
+<div class="track"><div id="fill"></div></div>
+<div class="row muted"><span id="asof"></span><span id="source"></span></div>
+<div class="stat"><a href="#evidence">Reference tests <span>↓</span></a><b id="total"></b></div>
+<div class="stat"><a data-path="blob/main/evaluation/scenarios/baseline.json">Baseline scenarios ↗</a><b id="baseline"></b></div>
+<div class="stat"><a href="#contribute">Ready tasks ↓</a><b id="count"></b></div>
+<details><summary>Points by deliverable</summary><div id="points"></div></details>
+</section></div>
+<aside><b>Research use only.</b> These replays use synthetic inputs and instantaneous speed changes. They do not establish physical wheelchair safety.</aside>
+<section class="block" id="evidence"><div class="row"><h2>Reference test results</h2><a data-path="actions/workflows/test.yml">GitHub Actions ↗</a></div>
+<p>Local pytest run on <span id="date"></span> at <a id="revision"></a>. Replays use this same revision. <a href="https://carec.gitbook.io/carec-docs/documentation/getting-started/simulation-quickstart">Run the tests ↗</a></p>
+<div id="results"></div></section>
+<section class="block" id="architecture"><div class="row"><h2>Command architecture</h2><a data-path="blob/main/docs/11-decisions/ADR-0009-stable-ros-interfaces.md">Interface decision ↗</a></div>
+<p>The proposed ROS 2 stack gives the safety supervisor sole authority to approve simulated motion.</p>
+<ol class="flow"><li>Input or planner<small>Requests a velocity</small></li><li>Safety supervisor<small>Checks limits and faults</small></li><li>Approved velocity<small>Can be zero</small></li><li>Simulator<small>Updates the pose</small></li></ol></section>
+<section class="block" id="milestones"><div class="row"><h2>Milestones</h2><a data-path="blob/main/ROADMAP.md">Full roadmap ↗</a></div>
+<p>Proposed development sequence. Each phase requires evidence and review.</p>
+<ol id="road"></ol></section>
+<section class="block" id="contribute"><div class="row"><h2>Ways to contribute</h2><a href="https://carec.gitbook.io/carec-docs/documentation/getting-started">Start here ↗</a></div>
+<p id="taskStatus"></p><div id="tasks"></div><a id="more">Browse ready issues ↗</a></section>
+<footer><span>CAREC · Open-source mobility research</span><a href="#main">Back to top ↑</a></footer>
+</main></body></html>
