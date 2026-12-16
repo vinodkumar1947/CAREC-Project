@@ -48,6 +48,8 @@ python3 -m scripts.render_reference_demo
 <details>
 <summary>Explore the project vision</summary>
 
+[**Engineering dashboard**](https://vinodkumar1947.github.io/CAREC-Project/) · Replay three simulated stops, inspect reference test results and find open contributor tasks.
+
 ![CAREC vision: a wheelchair user, family member, therapist, and a matching digital-twin simulation](assets/readme/carec-vision.png)
 
 *Project vision. The illustration shows a future simulation environment.*
