@@ -4,7 +4,7 @@ Status: Draft
 
 Owner: Project Maintainer
 
-Last Updated: 2026-09-01
+Last Updated: 2026-09-23
 
 Related ADRs: [Decision index](11-decisions/README.md)
 
