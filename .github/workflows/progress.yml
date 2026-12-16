@@ -2,7 +2,7 @@ name: Sync CAREC progress
 
 on:
   issues:
-    types: [opened, edited, labeled, unlabeled, closed, reopened, deleted, transferred]
+    types: [opened, edited, assigned, unassigned, labeled, unlabeled, closed, reopened, deleted, transferred]
   # Includes all merges into main, including PRs from forks.
   push:
     branches: [main]
@@ -13,6 +13,7 @@ on:
 permissions:
   contents: write
   issues: write
+  pull-requests: read
 
 concurrency:
   group: carec-scorecard
