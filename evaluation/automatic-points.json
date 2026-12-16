@@ -34,5 +34,57 @@
   "58": {
     "deliverable": "Scenario and metrics framework",
     "points": 2
+  },
+  "72": {
+    "deliverable": "Safety kernel",
+    "points": 3
+  },
+  "73": {
+    "deliverable": "Safety kernel",
+    "points": 3
+  },
+  "74": {
+    "deliverable": "Shared control",
+    "points": 2
+  },
+  "75": {
+    "deliverable": "Shared control",
+    "points": 3
+  },
+  "76": {
+    "deliverable": "Shared control",
+    "points": 3
+  },
+  "77": {
+    "deliverable": "Shared control",
+    "points": 2
+  },
+  "78": {
+    "deliverable": "Supervised navigation",
+    "points": 2
+  },
+  "79": {
+    "deliverable": "Perception research",
+    "points": 2
+  },
+  "80": {
+    "deliverable": "Perception research",
+    "points": 3
+  },
+  "81": {
+    "deliverable": "Hardware-in-the-loop validation",
+    "points": 2
+  },
+  "82": {
+    "deliverable": "Hardware-in-the-loop validation",
+    "points": 3
+  },
+  "83": {
+    "deliverable": "Controlled physical validation",
+    "points": 2
+  },
+  "84": {
+    "deliverable": "Controlled physical validation",
+    "points": 3
   }
 }

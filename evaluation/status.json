@@ -151,6 +151,20 @@
           "title": "[Quality] Reconcile stale safety traceability paths and hazard evidence before release",
           "state": "open",
           "completed": false
+        },
+        {
+          "number": 72,
+          "points": 3,
+          "title": "[Safety] Verify latched emergency stop and deliberate restart in simulation",
+          "state": "open",
+          "completed": false
+        },
+        {
+          "number": 73,
+          "points": 3,
+          "title": "[Safety] Audit command ownership and fail-closed startup in the simulated ROS graph",
+          "state": "open",
+          "completed": false
         }
       ]
     },
@@ -218,6 +232,34 @@
           "title": "[Shared Control] Combine user intent with safety-filtered motion",
           "state": "open",
           "completed": false
+        },
+        {
+          "number": 74,
+          "points": 2,
+          "title": "[Shared Control] Build a synthetic input replay set for shared control",
+          "state": "open",
+          "completed": false
+        },
+        {
+          "number": 75,
+          "points": 3,
+          "title": "[Shared Control] Evaluate adjustable input deadbands and smoothing on replayed intent",
+          "state": "open",
+          "completed": false
+        },
+        {
+          "number": 76,
+          "points": 3,
+          "title": "[Shared Control] Benchmark assisted doorway alignment against manual steering",
+          "state": "open",
+          "completed": false
+        },
+        {
+          "number": 77,
+          "points": 2,
+          "title": "[Shared Control] Test accessible intervention explanations with synthetic replays",
+          "state": "open",
+          "completed": false
         }
       ]
     },
@@ -241,6 +283,13 @@
           "title": "[Navigation] Validate doorway, corridor, and blocked-route navigation",
           "state": "open",
           "completed": false
+        },
+        {
+          "number": 78,
+          "points": 2,
+          "title": "[Navigation] Verify goal cancellation and replacement during supervised navigation",
+          "state": "open",
+          "completed": false
         }
       ]
     },
@@ -250,7 +299,22 @@
       "earned": 0,
       "evidence": "New benchmark not established",
       "baseline": 0,
-      "issues": []
+      "issues": [
+        {
+          "number": 79,
+          "points": 2,
+          "title": "[Perception] Create a versioned synthetic doorway and pedestrian benchmark",
+          "state": "open",
+          "completed": false
+        },
+        {
+          "number": 80,
+          "points": 3,
+          "title": "[Perception] Measure offline perception errors and uncertainty on held-out scenes",
+          "state": "open",
+          "completed": false
+        }
+      ]
     },
     {
       "deliverable": "Hardware-in-the-loop validation",
@@ -258,7 +322,22 @@
       "earned": 0,
       "evidence": "Deferred",
       "baseline": 0,
-      "issues": []
+      "issues": [
+        {
+          "number": 81,
+          "points": 2,
+          "title": "[HIL] Qualify timestamp and interface evidence for a future HIL bench",
+          "state": "open",
+          "completed": false
+        },
+        {
+          "number": 82,
+          "points": 3,
+          "title": "[HIL] Review HIL fault responses against the simulation evidence",
+          "state": "open",
+          "completed": false
+        }
+      ]
     },
     {
       "deliverable": "Controlled physical validation",
@@ -266,7 +345,22 @@
       "earned": 0,
       "evidence": "Deferred",
       "baseline": 0,
-      "issues": []
+      "issues": [
+        {
+          "number": 83,
+          "points": 2,
+          "title": "[Physical Validation] Verify readiness evidence for controlled unoccupied validation",
+          "state": "open",
+          "completed": false
+        },
+        {
+          "number": 84,
+          "points": 3,
+          "title": "[Physical Validation] Audit controlled unoccupied validation results against approved criteria",
+          "state": "open",
+          "completed": false
+        }
+      ]
     }
   ]
 }
