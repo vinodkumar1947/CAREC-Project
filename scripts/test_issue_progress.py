@@ -1,5 +1,10 @@
 import json
 import unittest
+from datetime import datetime
+from pathlib import Path
+from tempfile import TemporaryDirectory
+
+import sync_issue_progress as sync
 from unittest.mock import patch
 
 from sync_point_labels import changes
@@ -12,6 +17,26 @@ class ProgressTests(unittest.TestCase):
     def setUp(self):
         self.status = json.loads(STATUS.read_text())
         self.plan = json.loads(PLAN.read_text(), object_pairs_hook=unique_keys)
+
+    def test_snapshot_timestamp(self):
+        with TemporaryDirectory() as directory:
+            path = Path(directory) / "status.json"
+            path.write_text('{"progress": [], "overall_percent": 0}')
+            with patch.object(sync, "STATUS", path), patch.object(sync, "AUTO", path.with_suffix(".auto")), \
+                    patch.object(sync, "snapshot", return_value={}), patch.object(sync, "PLAN", path.with_suffix(".plan")):
+                sync.PLAN.write_text("{}")
+                sync.main()
+                data = json.loads(path.read_text())
+                stamp = datetime.fromisoformat(data["synced_at"])
+                self.assertIsNotNone(stamp.tzinfo)
+                self.assertEqual(data["updated"], stamp.date().isoformat())
+                data["synced_at"] = "2020-01-01T00:00:00+00:00"
+                path.write_text(json.dumps(data))
+                sync.main()
+                self.assertEqual(json.loads(path.read_text()), data)
+                path.write_text(json.dumps(dict(data, overall_percent=1)))
+                sync.main()
+                self.assertNotEqual(json.loads(path.read_text())["synced_at"], data["synced_at"])
 
     def test_label_reconciliation(self):
         issues = {1: self.issue(labels=["bug", "points: 1", "points: 3"]),

@@ -76,8 +76,11 @@ def main():
     calculate(status, plan, lambda n: completed(issues[n]), automatic, issues)
     AUTO.write_text(json.dumps(automatic, indent=2) + "\n", encoding="utf-8")
     print(f"Earned progress: {status['overall_percent']}%")
-    if status != json.loads(original):
-        status["updated"] = datetime.now(timezone.utc).date().isoformat()
+    # Keep the published snapshot time stable across runs with identical data.
+    if status != json.loads(original) or not status.get("synced_at"):
+        now = datetime.now(timezone.utc)
+        status["updated"] = now.date().isoformat()
+        status["synced_at"] = now.isoformat(timespec="seconds")
         STATUS.write_text(json.dumps(status, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 
 
