@@ -37,6 +37,20 @@ class ProgressTests(unittest.TestCase):
                 "labels": [{"name": label} for label in labels],
                 "body": f"### Track\r\n\r\n{track}\r\n\r\n### Difficulty\r\n\r\n{level}"}
 
+    def test_backfill_survives_closure_and_respects_overrides(self):
+        issues = {n: dict(self.issue(), body="", state="closed", state_reason="completed")
+                  for n in (15, 16, 35, 41, 42, 53, 54, 55, 56, 57, 58)}
+        auto = allocate(issues, self.plan)
+        self.assertEqual(set(auto), set("15 41 42 53 54 55 56 57 58".split()))
+        self.assertTrue(all(entry["deliverable"] in self.plan for entry in auto.values()))
+        self.assertEqual(auto["58"]["points"], 2)
+        issues[58]["labels"] = [{"name": "difficulty:advanced"}]
+        self.assertEqual(allocate(issues, self.plan)["58"]["points"], 3)
+        calculate(self.status, self.plan, lambda n: n == 58, auto)
+        self.assertEqual(self.status["overall_percent"], 7)
+        calculate(self.status, self.plan, lambda n: False, auto)
+        self.assertEqual(self.status["overall_percent"], 5)
+
     def test_form_and_labels(self):
         issues = {60: self.issue(), 61: self.issue(labels=["workstream:vision", "difficulty:advanced"]),
                   62: self.issue("Other", "Beginner"), 63: self.issue(labels=["progress:skip"])}

@@ -5,6 +5,19 @@ import subprocess
 
 REPO = "vinodkumar1947/CAREC-Project"
 LAST_LEGACY_ISSUE = 59
+# Open, unscored issues at migration. Keep these eligible after closure and
+# reopening without retroactively crediting previously closed work.
+BACKFILL = {
+    15: ("devex", "beginner"),
+    41: ("devex", "beginner"),
+    42: ("devex", "beginner"),
+    53: ("onboarding", "beginner"),
+    54: ("metrics", "beginner"),
+    55: ("onboarding", "intermediate"),
+    56: ("onboarding", "beginner"),
+    57: ("scenario", "beginner"),
+    58: ("metrics", "intermediate"),
+}
 TRACKS = {
     "Reproducible contributor setup": ("devex", "contributor setup", "onboarding"),
     "Digital wheelchair and sensors": ("simulation", "ros2", "ros 2", "sensor fusion"),
@@ -33,16 +46,17 @@ def answer(body, field):
     return match[1].strip().lower() if match else ""
 
 
-def classify(issue):
+def classify(issue, defaults=("", "")):
+    track, level = defaults
     labels = sorted(label["name"].lower() for label in issue["labels"])
     body = (issue["body"] or "").replace("\r", "")
     title = issue["title"].lower().replace("-", " ")
     difficulty = next((s.split(":", 1)[1] for s in labels if s.startswith("difficulty:")),
-                      answer(body, "Difficulty"))
+                      answer(body, "Difficulty") or level)
     points = {"advanced": 3, "intermediate": 2}.get(difficulty, 1)
     tracks = [s.split(":", 1)[1].strip().replace("-", " ") for s in labels
               if s.startswith("workstream:")]
-    for source in (tracks, [answer(body, "Track")], [title]):
+    for source in (tracks, [answer(body, "Track")], [track], [title]):
         for name, aliases in TRACKS.items():
             if any(re.search(r"\b" + re.escape(alias) + r"\b", text)
                    for alias in aliases for text in source):
@@ -54,7 +68,7 @@ def allocate(issues, plan):
     manual = {int(key) for row in plan.values() for key in row["issues"]}
     assignments = {}
     for number, issue in sorted(issues.items()):
-        if number <= LAST_LEGACY_ISSUE or number in manual:
+        if number in manual or (number <= LAST_LEGACY_ISSUE and number not in BACKFILL):
             continue
         labels = {label["name"].lower() for label in issue["labels"]}
         if "progress:skip" in labels:
@@ -62,7 +76,7 @@ def allocate(issues, plan):
         # External reporters cannot award themselves credit by closing their own issues.
         if issue["user"]["login"] != REPO.split("/")[0] and "progress:approved" not in labels:
             continue
-        category, points = classify(issue)
+        category, points = classify(issue, BACKFILL.get(number, ("", "")))
         if category is not None and category not in plan:
             raise ValueError("Unknown scorecard category")
         assignments[str(number)] = {"deliverable": category, "points": points}

@@ -17,6 +17,11 @@ Reopening removes credit. Duplicate and not-planned closures earn zero.
 For new issues after #59, use the normal Track and Difficulty fields. The workflow
 records estimates in [automatic-points.json](../../evaluation/automatic-points.json).
 Good first issue, beginner or unspecified gets 1 point, intermediate 2, advanced 3.
+The December 16 backfill covers #15, #41, #42 and #53–58. Older closed work
+is excluded. Difficulty and workstream labels override the backfill defaults.
+For #53, credit covers the starter and onboarding only. The follow-up features
+in #54–58 have separate acceptance criteria.
+
 Opening an issue earns nothing. Completed work adds its estimate up to the category
 limit. Estimates can exceed the remaining budget. The score never exceeds 100%.
 
