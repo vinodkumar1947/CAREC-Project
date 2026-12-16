@@ -5,7 +5,7 @@ future ROS 2 implementations; it is not a physical wheelchair controller.
 """
 
 from dataclasses import dataclass
-from math import cos, sin
+from math import cos, isfinite, sin
 
 
 @dataclass(frozen=True)
@@ -63,13 +63,29 @@ class SafetySupervisor:
         return not self._estop_latched
 
     def evaluate(self, state: SafetyInput) -> SafetyOutput:
-        stop = Command(0.0, 0.0, state.now_ms)
+        timestamp_valid = self._valid_stamp(state.now_ms, state.now_ms)
+        stop = Command(0.0, 0.0, state.now_ms if timestamp_valid else 0)
         if state.emergency_stop:
             self._estop_latched = True
         if self._estop_latched:
             return SafetyOutput(stop, False, "ESTOP_LATCHED")
-        if state.now_ms - state.command.stamp_ms > self.command_timeout_ms:
+        if not timestamp_valid:
+            return SafetyOutput(stop, False, "CLOCK_INVALID")
+        command = state.command
+        if (
+            not isfinite(command.linear_mps)
+            or not isfinite(command.angular_rps)
+            or not self._valid_stamp(command.stamp_ms, state.now_ms)
+        ):
+            return SafetyOutput(stop, False, "COMMAND_INVALID")
+        if state.now_ms - command.stamp_ms > self.command_timeout_ms:
             return SafetyOutput(stop, False, "COMMAND_STALE")
+        if (
+            not isfinite(state.nearest_obstacle_m)
+            or state.nearest_obstacle_m < 0
+            or not self._valid_stamp(state.sensor_stamp_ms, state.now_ms)
+        ):
+            return SafetyOutput(stop, False, "SENSOR_INVALID")
         if state.now_ms - state.sensor_stamp_ms > self.sensor_timeout_ms:
             return SafetyOutput(stop, False, "SENSOR_STALE")
         if not state.localization_valid:
@@ -82,6 +98,11 @@ class SafetySupervisor:
         limited = linear != state.command.linear_mps or angular != state.command.angular_rps
         safe = Command(linear, angular, state.now_ms)
         return SafetyOutput(safe, True, "LIMIT_APPLIED" if limited else "OK")
+
+
+    @staticmethod
+    def _valid_stamp(stamp_ms: int, now_ms: int) -> bool:
+        return isinstance(stamp_ms, int) and not isinstance(stamp_ms, bool) and 0 <= stamp_ms <= now_ms
 
 
 class WheelchairSim:
