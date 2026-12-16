@@ -33,6 +33,17 @@ def test_faults_deterministically_stop(fault, reason):
     assert output.command.angular_rps == 0.0
 
 
+def test_forward_stop_boundary():
+    supervisor = SafetySupervisor()
+    stopped = supervisor.evaluate(state(nearest_obstacle_m=0.60))
+    assert not stopped.allowed
+    assert stopped.reason == "OBSTACLE_STOP"
+    assert stopped.command.linear_mps == 0.0
+    clear = supervisor.evaluate(state(nearest_obstacle_m=0.601))
+    assert clear.allowed
+    assert clear.command.linear_mps == 0.4
+
+
 def test_emergency_stop_latches_until_authorized_reset():
     supervisor = SafetySupervisor()
     assert supervisor.evaluate(state(emergency_stop=True)).reason == "ESTOP_LATCHED"
