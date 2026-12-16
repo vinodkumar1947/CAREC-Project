@@ -31,6 +31,22 @@ class ProgressTests(unittest.TestCase):
                 labels.remove({"name": name})
         self.assertEqual(list(changes(issues, target)), [])
 
+    def test_public_issue_details(self):
+        row = {"deliverable": "A", "weight": 5}
+        plan = {"A": {"baseline": 1, "issues": {"1": 2}}}
+        auto = {str(i): {"deliverable": "A", "points": 3} for i in range(1, 4)}
+        issues = {1: dict(title="First", state="closed", state_reason="completed"),
+                  2: dict(title="Second", state="open", state_reason=None),
+                  3: dict(title="Third", state="closed", state_reason="not_planned")}
+        calculate({"progress": [row]}, plan, lambda n: completed(issues[n]), auto, issues)
+        self.assertEqual(row["earned"], 3)
+        self.assertEqual(row["baseline"], 1)
+        self.assertEqual(row["issues"], [
+            dict(number=1, title="First", state="closed", points=2, completed=True),
+            dict(number=2, title="Second", state="open", points=3, completed=False),
+            dict(number=3, title="Third", state="closed", points=3, completed=False),
+        ])
+
     def test_real_plan(self):
         calculate(self.status, self.plan, lambda _: True)
         self.assertLessEqual(self.status["overall_percent"], 100)

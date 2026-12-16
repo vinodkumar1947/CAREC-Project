@@ -1,6 +1,6 @@
 # Project Scorecard
 
-**Status date:** 2026-12-15
+**Status date:** 2026-12-16
 
 **Current milestone:** Reference Safety Foundation
 
