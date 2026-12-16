@@ -1,0 +1,49 @@
+name: Sync CAREC discussions
+
+on:
+  discussion:
+  discussion_comment:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/discussions.yml'
+      - 'scripts/sync_discussions.py'
+      - 'scripts/test_discussions.py'
+  schedule:
+    - cron: '17 */6 * * *'
+
+permissions:
+  contents: write
+  discussions: read
+
+concurrency:
+  group: carec-discussions
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: github.repository == 'vinodkumar1947/CAREC-Project' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+      - run: python3 -B scripts/test_discussions.py
+      - name: Refresh public discussion list
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          python3 -B scripts/sync_discussions.py
+          git add evaluation/discussions.json
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Refresh CAREC discussion highlights'
+          for attempt in 1 2 3; do
+            git pull --rebase origin main
+            if git push origin HEAD:main; then exit 0; fi
+          done
+          exit 1
