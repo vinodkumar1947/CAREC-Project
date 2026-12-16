@@ -8,6 +8,8 @@ Last Updated: 2026-09-01
 
 Related ADRs: [Decision index](11-decisions/README.md)
 
+[**Engineering dashboard**](https://vinodkumar1947.github.io/CAREC-Project/) · Replay three simulated stops, inspect reference test results and find open contributor tasks.
+
 CAREC is an early-stage, **simulation-first ROS 2 autonomous wheelchair** project. Current engineering work focuses on the digital wheelchair, ROS 2 interfaces, manual/shared control, localization, navigation, perception, safety supervision, deterministic scenarios, and evidence-driven validation.
 
 Physical wheelchair hardware, embedded firmware, ESP-IDF, and device-specific prototypes are **not part of the current CAREC Sim milestone**.
