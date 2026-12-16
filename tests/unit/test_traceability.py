@@ -6,6 +6,9 @@ from scripts import validate_traceability as trace
 
 
 @pytest.mark.parametrize("path, old, new, diagnostic", [
+    (trace.TRACE, "250 ms", "500 ms", "REQ-SAFE-001 statement"),
+    (trace.REGISTER, "Unexpected motion", "Unrelated", "HAZ-002 name"),
+    (trace.TESTS, "test_exact_timeout_boundaries", "renamed", "missing test_exact_timeout_boundaries"),
     (trace.TRACE, "HAZ-003, HAZ-009", "HAZ-007", "REQ-FW-001 hazards"),
     (trace.TRACE, "| HAZ-013 |", "| HAZ-008 |", "REQ-CYB-001 hazards"),
     (trace.TRACE, "| HAZ-012 |", "| HAZ-009 |", "REQ-CYB-002 hazards"),

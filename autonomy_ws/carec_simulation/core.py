@@ -56,39 +56,67 @@ class SafetySupervisor:
         self.command_timeout_ms = command_timeout_ms
         self.sensor_timeout_ms = sensor_timeout_ms
         self._estop_latched = False
+        self._reset_ready = False
+        self._last_ms = -1
+        self._reset_pending = False
+        self._reset_floor_ms = -1
 
     def reset_emergency_stop(self, physically_authorized: bool) -> bool:
-        if physically_authorized:
-            self._estop_latched = False
-        return not self._estop_latched
+        if physically_authorized is not True or not self._reset_ready:
+            return False
+        self._reset_ready = False
+        self._estop_latched = False
+        self._reset_pending = True
+        return True
 
     def evaluate(self, state: SafetyInput) -> SafetyOutput:
         timestamp_valid = self._valid_stamp(state.now_ms, state.now_ms)
         stop = Command(0.0, 0.0, state.now_ms if timestamp_valid else 0)
-        if state.emergency_stop:
+        clock_ok = timestamp_valid and state.now_ms >= self._last_ms
+        if clock_ok:
+            self._last_ms = state.now_ms
+        if state.emergency_stop is not False:
             self._estop_latched = True
         if self._estop_latched:
+            # Only a released stop with a healthy sample can authorize reset.
+            # Never return the proposed velocity while the latch is active.
+            self._reset_ready = (
+                state.emergency_stop is False
+                and clock_ok
+                and self._check_request(state, stop).allowed
+            )
             return SafetyOutput(stop, False, "ESTOP_LATCHED")
-        if not timestamp_valid:
+        if not clock_ok:
             return SafetyOutput(stop, False, "CLOCK_INVALID")
+        if self._reset_pending:
+            # Reset has no timestamp. Consume the first valid clock sample
+            # without moving and reject requests at or before it indefinitely.
+            self._reset_floor_ms = state.now_ms
+            self._reset_pending = False
+        return self._check_request(state, stop)
+
+    def _check_request(self, state: SafetyInput, stop: Command) -> SafetyOutput:
         command = state.command
         if (
-            not isfinite(command.linear_mps)
-            or not isfinite(command.angular_rps)
+            not isinstance(command, Command)
+            or not self._finite_number(command.linear_mps)
+            or not self._finite_number(command.angular_rps)
             or not self._valid_stamp(command.stamp_ms, state.now_ms)
         ):
             return SafetyOutput(stop, False, "COMMAND_INVALID")
+        if command.stamp_ms <= self._reset_floor_ms:
+            return SafetyOutput(stop, False, "POST_RESET_WAIT")
         if state.now_ms - command.stamp_ms > self.command_timeout_ms:
             return SafetyOutput(stop, False, "COMMAND_STALE")
         if (
-            not isfinite(state.nearest_obstacle_m)
+            not self._finite_number(state.nearest_obstacle_m)
             or state.nearest_obstacle_m < 0
             or not self._valid_stamp(state.sensor_stamp_ms, state.now_ms)
         ):
             return SafetyOutput(stop, False, "SENSOR_INVALID")
         if state.now_ms - state.sensor_stamp_ms > self.sensor_timeout_ms:
             return SafetyOutput(stop, False, "SENSOR_STALE")
-        if not state.localization_valid:
+        if state.localization_valid is not True:
             return SafetyOutput(stop, False, "LOCALIZATION_INVALID")
         if state.command.linear_mps > 0 and state.nearest_obstacle_m <= self.stop_distance_m:
             return SafetyOutput(stop, False, "OBSTACLE_STOP")
@@ -99,6 +127,9 @@ class SafetySupervisor:
         safe = Command(linear, angular, state.now_ms)
         return SafetyOutput(safe, True, "LIMIT_APPLIED" if limited else "OK")
 
+    @staticmethod
+    def _finite_number(value: object) -> bool:
+        return type(value) is int or (type(value) is float and isfinite(value))
 
     @staticmethod
     def _valid_stamp(stamp_ms: int, now_ms: int) -> bool:

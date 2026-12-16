@@ -30,7 +30,7 @@ Counts cover Python tests only. One parameterized function can produce multiple 
 
 - **Simulation regression:** `configured-reference-model`
 - **Checked-in test files:** 2
-- **Test functions discovered:** 11
+- **Test functions discovered:** 14
 - **Execution result:** A passing CI result is not stored in the checked-in test evidence; consult the latest CI run.
 
 ## Safety scenarios

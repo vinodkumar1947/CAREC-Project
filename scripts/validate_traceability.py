@@ -19,10 +19,35 @@ REFERENCE = {
     "REQ-SAFE-002": ("HAZ-003", FAULT_TEST, "SCN-004", "SENSOR_STALE"),
     "REQ-SAFE-003": ("HAZ-004", FAULT_TEST, "SCN-005", "LOCALIZATION_INVALID"),
     "REQ-SAFE-004": ("HAZ-001", FAULT_TEST, "SCN-002", "OBSTACLE_STOP"),
-    "REQ-SAFE-005": ("HAZ-005", "test_emergency_stop_latches_until_authorized_reset",
+    "REQ-SAFE-005": ("HAZ-002, HAZ-005", "test_emergency_stop_latches_until_authorized_reset",
                      "SCN-006", "ESTOP_LATCHED"),
     "REQ-SAFE-006": ("HAZ-006", "test_commands_are_limited", "None", None),
 }
+# Pin the reviewed meanings as well as the identifiers. These are structural
+# checks. Only executing the tests exercises the supervisor.
+STATEMENTS = {
+    "REQ-SAFE-001": "A command older than 250 ms produces zero motion",
+    "REQ-SAFE-002": "Required sensor data older than 250 ms produces zero motion",
+    "REQ-SAFE-003": "Invalid localization produces zero motion",
+    "REQ-SAFE-004": "A forward obstacle at or below 0.60 m blocks forward motion",
+    "REQ-SAFE-005": "E-stop requires authorized reset and a new request after reset",
+    "REQ-SAFE-006": "Requests are bounded to configured linear and angular limits",
+}
+HAZARD_NAMES = {
+    "HAZ-001": "Collision",
+    "HAZ-002": "Unexpected motion",
+    "HAZ-003": "Loss of sensing",
+    "HAZ-004": "Localization failure",
+    "HAZ-005": "E-stop failure",
+    "HAZ-006": "Tip-over",
+    "HAZ-007": "Drop/stair event",
+    "HAZ-008": "AI misclassification",
+    "HAZ-009": "Compute failure",
+    "HAZ-011": "Motor-controller failure",
+    "HAZ-012": "Unauthorized caregiver control",
+    "HAZ-013": "Unauthorized firmware update",
+}
+
 OTHER = {
     "REQ-FW-001": ("HAZ-003, HAZ-009", "Unavailable", "None", "Historical"),
     "REQ-CYB-001": ("HAZ-013", "Unavailable", "None", "Historical"),
@@ -95,6 +120,12 @@ def validate(root):
                 raise ValueError(f"{req}: {TESTS} lacks parameter {reason}")
             name += f"[{reason}]"
         evidence = f"TST-SAFE-{req[-3:]} `{name}`"
+        if rows[req][0] != STATEMENTS[req]:
+            raise ValueError(f"{req} statement changed without review")
+        if req in ("REQ-SAFE-001", "REQ-SAFE-002"):
+            if "test_exact_timeout_boundaries" not in tests:
+                raise ValueError(f"{req}: missing test_exact_timeout_boundaries")
+            evidence += " and `test_exact_timeout_boundaries`"
         if req == "REQ-SAFE-004":
             if "test_forward_stop_boundary" not in tests:
                 raise ValueError(f"{req}: missing test_forward_stop_boundary in {TESTS}")
@@ -112,6 +143,8 @@ def validate(root):
         for hazard in actual[0].split(", "):
             if hazard not in hazards:
                 raise ValueError(f"{req}: {hazard} missing from {REGISTER}")
+            if hazards[hazard][0] != HAZARD_NAMES[hazard]:
+                raise ValueError(f"{hazard} name changed without review")
     return f"Traceability valid: {len(rows)} requirements, {len(REFERENCE)} reference requirements, {len(scenarios)} scenarios"
 
 
