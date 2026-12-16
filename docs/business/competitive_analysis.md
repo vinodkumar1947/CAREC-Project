@@ -7,12 +7,7 @@
 **Scope:** All commercial, academic, and DIY wheelchair safety systems  
 **Target Market:** Kids (age 6+) to adults with electric wheelchairs
 
-> **Hardware Note (May 3, 2026):** CAREC hardware finalized as **SenseCAP Watcher W1-A Clear Enclosure**
-> ($59.99, SKU 113991315 — "The Physical AI Agent for Smarter Spaces"). Features listed for CAREC
-> below reflect the full vision across all phases:
-> - **Phase 1 (current):** Forward obstacle detection (5MP OV5647, 120° FOV, Himax HX6538 NPU), 3-tier beep alerts, 1.45" display
-> - **Phase 2:** Rear/side sensors via Grove IIC expansion, 360° coverage
-> - **Phase 3:** Local LLM (Ollama), BLE location tracking, Home Assistant integration
+> **Archived prototype research.** The comparisons describe a retired warning-device prototype. The original targets, prices and product comparisons have not been revalidated. See the [current engineering stack](../CURRENT_STACK.md) and [prototype archive](../archive/prototype-changelog.md).
 
 ---
 

@@ -1,20 +1,7 @@
-# CAREC Team Members
+# CAREC project contacts
 
-This page is a simple contact list for current CAREC team members. Project owner `vinodkumar1947` can add or remove entries as the team changes.
+Vinod Kumar ([`vinodkumar1947`](https://github.com/vinodkumar1947)) is the project owner and sole maintainer. He manages repository access, reviews every commit and makes the final merge decision.
 
-| Name | Email |
-|---|---|
-| Devika Patne | [devikadevika3130@gmail.com](mailto:devikadevika3130@gmail.com) |
-| Radwa Omar | [radwaomar908@gmail.com](mailto:radwaomar908@gmail.com) |
-| Himanshu | [singhhimanshu242007@gmail.com](mailto:singhhimanshu242007@gmail.com) |
-| Sanjana A | [sanjanabarge27@gmail.com](mailto:sanjanabarge27@gmail.com) |
-| Sangameshwar Ekale | [sangameshwarekale@gmail.com](mailto:sangameshwarekale@gmail.com) |
-| Krishna Avinash Deshmukh | [deshmukhkrishnq11@gmail.com](mailto:deshmukhkrishnq11@gmail.com) |
-| Kuruva Nagaraju | [kuruvanagaraju409@gmail.com](mailto:kuruvanagaraju409@gmail.com) |
-| Bharathkumar P | [bharathkumarp7376@gmail.com](mailto:bharathkumarp7376@gmail.com) |
+Use the [contributor guide](docs/08-contributors/start-here.md) to get started. Ask project questions on the relevant [GitHub issue](https://github.com/vinodkumar1947/CAREC-Project/issues) and follow the [security policy](SECURITY.md) for private reports.
 
-## Project Owner
-
-| Name / GitHub | Contact |
-|---|---|
-| [`vinodkumar1947`](https://github.com/vinodkumar1947) | Project permissions, approvals, and team-list changes |
+Keep contributor names, handles, email addresses and personal profiles out of project files. Use roles and issue numbers to describe responsibilities.

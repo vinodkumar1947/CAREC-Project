@@ -4,7 +4,7 @@
 
 ## Current scope
 
-The active project does **not** use ESP-IDF, ESP32, SenseCAP Watcher, or any device-specific embedded prototype.
+CAREC follows a simulation-first development plan. The [prototype archive](../docs/archive/prototype-changelog.md) preserves earlier research. Hardware, electronics and firmware work can resume in future [roadmap phases](../ROADMAP.md) after review.
 
 Current engineering targets a platform-agnostic ROS 2 autonomy stack and simulated wheelchair. Physical integration is deferred until the simulation, safety, navigation, and interface milestones have reproducible evidence.
 

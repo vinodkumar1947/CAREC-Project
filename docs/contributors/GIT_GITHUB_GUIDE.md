@@ -56,41 +56,19 @@ Never commit directly to `main`. Create a new branch for each piece of work.
 
 
 
-This project (CAREC) uses the pattern:
+Follow the [Git workflow](../08-contributors/git-workflow.md). For documentation work, use `docs/CARE-###` with the issue number. For example, for issue #19 use `docs/CARE-019`.
 
-
-
-```
-
-docs/<issue-number>-<your-github-name>
-
-```
-
-
-
-For example, this guide's own branch is named `docs/19-Sanjanabarge` (issue #19, contributor `Sanjanabarge`). Use the same pattern for other workstreams — swap the `docs/` prefix for the relevant area if your issue calls for it (e.g. `scenario/`, `tooling/`), but always keep `<issue-number>-<your-github-name>` after it.
-
-
-
-\*\*Command line\*\*
+**Command line**
 
 ```bash
-
-git checkout -b docs/<issue-number>-<your-github-name>
-
+git checkout -b docs/CARE-019
 ```
 
+**GitHub Desktop**
 
-
-\*\*GitHub Desktop\*\*
-
-1\. Click the \*\*Current Branch\*\* dropdown.
-
-2\. Click \*\*New Branch\*\*.
-
-3\. Enter the branch name as `docs/<issue-number>-<your-github-name>` and click \*\*Create Branch\*\*.
-
-
+1. Open **Current Branch** and select **New Branch**.
+2. Enter `docs/CARE-019`, replacing `019` with your issue number.
+3. Click **Create Branch**.
 
 \---
 
@@ -339,7 +317,7 @@ Once your PR is approved, a maintainer will usually \*\*squash and merge\*\* it 
 
 | Clone | `git clone <url>` | File → Clone Repository |
 
-| Branch | `git checkout -b docs/<issue-number>-<github-name>` | Current Branch → New Branch |
+| Branch | `git checkout -b docs/CARE-019` | Current Branch → New Branch |
 
 | Commit | `git add . \&\& git commit -m "..."` | Check files → write summary → Commit |
 
@@ -367,7 +345,7 @@ Once your PR is approved, a maintainer will usually \*\*squash and merge\*\* it 
 
 \- \[x] Includes GitHub Desktop alternative
 
-\- \[x] Uses the CAREC branch naming convention (`docs/<issue-number>-<github-name>`)
+\- \[x] Uses the CAREC branch naming convention (`docs/CARE-###`)
 
 \- \[x] Explains how to recover from common mistakes without destructive commands
 

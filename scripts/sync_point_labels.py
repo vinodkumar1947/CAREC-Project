@@ -1,4 +1,5 @@
 """Mirror estimates on issues without replacing unrelated GitHub labels."""
+import argparse
 import json
 import re
 import subprocess
@@ -29,7 +30,14 @@ def changes(issues, desired):
 
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--apply", action="store_true", help="Modify labels on GitHub")
+    args = parser.parse_args()
     desired = estimates()
+    if not args.apply:
+        for number, action, label in changes(snapshot(), desired):
+            print(f"#{number} {action} {label}")
+        return
     existing = set(subprocess.check_output([
         "gh", "api", "--paginate", f"repos/{REPO}/labels?per_page=100",
         "--jq", ".[].name",

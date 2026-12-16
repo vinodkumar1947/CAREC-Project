@@ -4,7 +4,7 @@ Status: Proposed
 
 Owner: Project Maintainer
 
-Last Updated: 2026-08-23
+Last Updated: 2026-12-15
 
 Related Issues: [Initial backlog](docs/09-project-management/initial-backlog.md)
 
@@ -12,9 +12,13 @@ Related ADRs: [Decision index](docs/11-decisions/README.md)
 
 No completion percentages are assigned without evidence. Advancement requires documented exit criteria and safety review.
 
-## Phase 0 — Foundation
+## Phase 0 — Reference Safety Foundation (current)
 
-Requirements, architecture, repository structure, simulation-platform selection, contributor workflow, and preliminary safety framework. **Current phase.**
+The current milestone focuses on simulation and software validation. The [Python reference model](autonomy_ws/carec_simulation/core.py) simulates motion and evaluates commands. The [project scorecard](docs/status/PROJECT_SCORECARD.md) tracks earned progress and baseline scenarios. The [unit tests](tests/unit/test_reference_simulation.py) run without wheelchair hardware.
+
+Phases 6–8 retain hardware, electronics, embedded firmware and physical integration as future work. Progression requires engineering readiness, independent safety review and maintainer approval. Mobile and cloud work may be proposed separately.
+
+The first proposed integration milestone, [M0 — CAREC Simulation Foundation](docs/09-project-management/milestones.md), spans the foundation, digital wheelchair and manual simulation phases. To reach M0, a contributor must be able to launch the wheelchair in a clean environment, drive it, observe simulated sensors, trigger a stop and reproduce the results in CI. Autonomous navigation is a later Phase 4 goal.
 
 ## Phase 1 — Digital Wheelchair
 
@@ -48,4 +52,6 @@ Real controllers/sensors against simulated scenarios, timing, watchdog, fault, a
 
 Owner-approved, unoccupied controlled testing followed only by separately authorized supervised user validation. Simulation results never substitute for these gates.
 
-The recommended first milestone is [M0 — CAREC Simulation Foundation](docs/09-project-management/milestones.md). Earlier twelve-week planning is retained in git history and the [migration report](docs/documentation-migration-report.md); dates must be re-baselined by the maintainer.
+## Planning history
+
+Earlier twelve-week planning is retained in git history and the [migration report](docs/documentation-migration-report.md); dates must be re-baselined by the maintainer.

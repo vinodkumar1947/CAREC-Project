@@ -17,7 +17,7 @@ CAREC currently develops a simulation-first ROS 2 autonomous wheelchair stack.
 
 ## Out of current scope
 
-ESP-IDF, ESP32, SenseCAP Watcher, device-specific firmware, cloud/mobile applications, and physical wheelchair integration are not part of CAREC Sim 0.1.
+CAREC Sim 0.1 focuses on software simulation. Device firmware, mobile and cloud applications, and physical wheelchair integration remain possible future work. The separate browser pilot supports contributor onboarding and accessibility research.
 
 Future physical integration requires separate requirements, ADRs, safety review, and evidence.
 

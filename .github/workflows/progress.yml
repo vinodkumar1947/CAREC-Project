@@ -1,56 +1,73 @@
-name: Sync CAREC progress
+name: Preview CAREC progress
 
 on:
+  workflow_dispatch:
   issues:
     types: [opened, edited, labeled, unlabeled, closed, reopened, deleted, transferred]
-  # Includes all merges into main, including PRs from forks.
   push:
     branches: [main]
-  workflow_dispatch:
   schedule:
     - cron: '27 5 * * *'
 
 permissions:
-  contents: write
-  issues: write
+  contents: read
+  issues: read
 
 concurrency:
-  group: carec-scorecard
-  cancel-in-progress: false
+  group: carec-scorecard-preview
+  cancel-in-progress: true
 
 jobs:
-  sync:
+  preview:
     if: github.repository == 'vinodkumar1947/CAREC-Project' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 8
     steps:
       - uses: actions/checkout@v5
         with:
-          ref: main
-      - name: Reconcile completed issues and publish scorecard
+          persist-credentials: false
+      - name: Calculate proposed changes in the runner
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          set -eu
-          git config user.name 'github-actions[bot]'
-          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          for attempt in 1 2 3; do
-            git fetch origin main
-            git reset --hard FETCH_HEAD
-            python3 -B scripts/test_issue_progress.py
-            python3 scripts/sync_issue_progress.py
-            python3 scripts/generate_status.py
-            python3 scripts/generate_status.py --check
-            git add evaluation/automatic-points.json evaluation/status.json docs/status/PROJECT_SCORECARD.md
-            if git diff --cached --quiet; then
-              echo 'Scorecard already current.'
-              exit 0
+          set -euo pipefail
+          mkdir -p review
+          python3 -B scripts/test_issue_progress.py
+          # Use one issue snapshot for the scorecard and the label proposal.
+          PYTHONPATH=scripts python3 -B - <<'PY'
+          import json
+          from pathlib import Path
+          from sync_issue_progress import main as update_preview
+          from sync_point_labels import changes, estimates
+          issues = update_preview()
+          proposals = [
+              dict(issue=number, action=action, label=label)
+              for number, action, label in changes(issues, estimates())
+          ]
+          Path("review/labels.json").write_text(json.dumps(proposals, indent=2) + "\n")
+          PY
+          python3 -B scripts/generate_status.py
+          python3 -B scripts/generate_status.py --check
+          files=(evaluation/automatic-points.json evaluation/status.json docs/status/PROJECT_SCORECARD.md assets/readme/project-progress.svg)
+          git diff --check HEAD -- "${files[@]}"
+          git diff --binary HEAD -- "${files[@]}" > review/progress.patch
+          git rev-parse HEAD > review/base.txt
+          {
+            echo "### CAREC progress preview"
+            echo "Base commit $(cat review/base.txt)"
+            echo
+            if [[ -s review/progress.patch ]]; then
+              git diff --stat HEAD -- "${files[@]}"
+            else
+              echo "No scorecard changes."
             fi
-            git commit -m 'Sync CAREC issue estimates and earned progress'
-            if git push origin HEAD:main; then exit 0; fi
-          done
-          exit 1
-      - name: Mirror assigned points on GitHub issues
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: python3 scripts/sync_point_labels.py
+            echo
+            echo "Proposed issue label changes: $(jq length review/labels.json)"
+            echo "Download the artifact for manual review. No commits or labels were applied."
+          } | tee "$GITHUB_STEP_SUMMARY" > review/summary.md
+      - uses: actions/upload-artifact@v4
+        with:
+          name: carec-progress-review-${{ github.run_id }}
+          path: review/
+          if-no-files-found: error
+          retention-days: 14

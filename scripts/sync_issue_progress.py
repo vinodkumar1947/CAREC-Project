@@ -83,6 +83,8 @@ def main():
         status["synced_at"] = now.isoformat(timespec="seconds")
         STATUS.write_text(json.dumps(status, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 
+    return issues
+
 
 if __name__ == "__main__":
     main()

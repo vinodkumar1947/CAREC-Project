@@ -5,6 +5,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 
 import sync_issue_progress as sync
+import sync_point_labels as labels
 from unittest.mock import patch
 
 from sync_point_labels import changes
@@ -17,6 +18,20 @@ class ProgressTests(unittest.TestCase):
     def setUp(self):
         self.status = json.loads(STATUS.read_text())
         self.plan = json.loads(PLAN.read_text(), object_pairs_hook=unique_keys)
+
+    def test_label_preview_never_writes_by_default(self):
+        issues = {16: {"labels": [{"name": "points: 1"}]}}
+        with patch("sys.argv", ["sync_point_labels.py"]), \
+                patch.object(labels, "snapshot", return_value=issues), \
+                patch.object(labels, "estimates", return_value={16: "points: 3"}), \
+                patch.object(labels.subprocess, "run") as run, \
+                patch.object(labels.subprocess, "check_output") as read, \
+                patch("builtins.print") as output:
+            labels.main()
+            run.assert_not_called()
+            read.assert_not_called()
+            output.assert_any_call("#16 add points: 3")
+            output.assert_any_call("#16 remove points: 1")
 
     def test_snapshot_timestamp(self):
         with TemporaryDirectory() as directory:

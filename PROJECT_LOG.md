@@ -12,10 +12,10 @@
 
 ### Existing evidence retained
 
-- SenseCAP Watcher firmware prototype and related tests remain available as research inputs.
+- The [prototype archive](docs/archive/prototype-changelog.md) preserves the earlier warning-device release history.
 - Existing firmware does not control wheelchair motors.
 - Existing distance estimation is monocular and requires physical calibration.
-- The autonomy workspace, digital wheelchair, and safety kernel are not yet implemented.
+- At the time of this reset, the autonomy workspace, digital wheelchair and safety kernel were still planned.
 
 ### Immediate next actions
 

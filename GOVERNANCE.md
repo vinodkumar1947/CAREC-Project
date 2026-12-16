@@ -14,7 +14,7 @@ Related ADRs: TBD
 
 ### Project Maintainer
 
-Administers the repository, appoints roles, resolves final scoped architecture decisions, accepts residual risk, approves releases, and controls physical integration. Vinod Kumar currently holds this role.
+Administers the repository, appoints roles, resolves final scoped architecture decisions, accepts residual risk, approves releases, and controls physical integration. Vinod Kumar is the sole Project Maintainer and final approver. He reviews every proposed commit, including generated changes and merge resolutions. Record his decision against the reviewed revision before merging. Any new commits require review. Independent technical and S3 safety review remain required.
 
 ### Workstream Lead
 

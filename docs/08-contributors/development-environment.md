@@ -2,7 +2,7 @@
 
 Status: Proposed
 Owner: Developer Experience Workstream
-Last Updated: 2026-08-29
+Last Updated: 2026-12-15
 Related Issues: CARE-004, CARE-043
 Related ADRs: ADR-0001, ADR-0002
 
@@ -42,7 +42,7 @@ In VS Code choose **Dev Containers: Reopen in Container**. The repository's `.de
 ./scripts/bootstrap.sh --check
 ```
 
-A successful environment reports that the CAREC contributor environment is ready and that ROS 2 Jazzy is available.
+The prerequisite check reports Git/Python availability and whether ROS is discoverable. It does not validate the simulator. Use the explicit track checks in [Getting Started](getting-started.md) and attach actual test evidence.
 
 > The current container is an early project baseline. Gazebo GUI and GPU acceleration must be validated per host before CAREC promises identical graphical behavior across all platforms. Headless builds and automated tests should remain the portable baseline.
 
@@ -143,14 +143,23 @@ Graphical simulation, GPU acceleration, USB/sensor passthrough, hardware-in-the-
 
 ## Verification
 
-Inside the CAREC Dev Container run:
+Run these commands from the repository root inside the CAREC Dev Container.
 
 ```bash
 ./scripts/bootstrap.sh --check
-python3 -m pytest tests/obstacle_test.py tests/unit -v
+python3 scripts/contributor_check.py --track ros
+python3 -m pytest tests/unit -v
 ```
 
 Before a platform is advertised as fully supported for simulation, CAREC should also verify its standard headless simulator smoke test and record the result in CI or the platform-support documentation.
+
+### Reproduce the container smoke test
+
+From the repository root inside the CAREC container, run `bash .devcontainer/smoke.sh` and then `python3 -m pytest tests/unit -v`. The bootstrap check alone only checks prerequisites.
+
+The smoke test checks the unprivileged account, writable home, Jazzy node initialization, colcon, robotics packages and a short server-only Gazebo run using a local empty world. A timeout fails the check. CI runs the smoke test and unit suite with networking disabled and the checkout mounted read-only. See the [workflow runs](https://github.com/vinodkumar1947/CAREC-Project/actions/workflows/devcontainer.yml) for logs and the runner architecture, memory and image build time.
+
+These checks cover the container toolchain. A wheelchair launch, graphical display, hardware and host-specific VS Code setup still need separate evidence.
 
 ## Support policy
 
