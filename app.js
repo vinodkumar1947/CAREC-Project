@@ -5,10 +5,6 @@ const github = 'https://github.com/' + repository;
 const ready = 'is:issue is:open label:ready -label:blocked no:assignee';
 document.querySelectorAll('[data-path]').forEach(a => a.href = github+'/'+a.dataset.path);
 $('more').href = github+'/issues?q='+encodeURIComponent(ready);
-$('revision').href = github+'/tree/'+snapshot.revision+'/tests/unit';
-$('revision').textContent = snapshot.revision.slice(0,8);
-$('date').textContent = snapshot.date;
-$('total').textContent = snapshot.tests.length+' passed';
 const labels = {
   "test_faults_deterministically_stop[fault0-COMMAND_STALE]": "Stale command",
   "test_faults_deterministically_stop[fault1-SENSOR_STALE]": "Stale sensor",
@@ -26,11 +22,25 @@ function el(tag,text,cls) {
   if(cls) node.className = cls;
   return node;
 }
-snapshot.tests.forEach(name=>{
-  const row=el('div',labels[name] || name);
-  row.title=name;
-  $('results').append(row);
-});
+let evidence = snapshot;
+function showEvidence(data) {
+  evidence = data;
+  $('revision').href = github+'/tree/'+data.revision+'/tests/unit';
+  $('revision').textContent = data.revision.slice(0,8);
+  $('date').textContent = data.date;
+  $('total').textContent = data.tests.length+' passed';
+  $('results').replaceChildren(...data.tests.map(name=>{
+    const row=el('div',labels[name] || name);
+    row.title=name;
+    return row;
+  }));
+  if(data.run) {
+    const link = el('a','GitHub Actions run');
+    link.href = github+'/actions/runs/'+data.run;
+    $('origin').replaceChildren(link);
+  }
+}
+showEvidence(snapshot);
 ['Foundation','Digital wheelchair','Manual simulation','Assisted driving','Autonomous navigation','AI perception','Hardware prototype','Hardware in the loop','Controlled wheelchair testing'].forEach((name,i)=>{
   const row=el('li','');
   row.append(el('span','0'+i,'number'),name);
@@ -90,7 +100,7 @@ const messages={
 };
 function draw(){
   const step=Number($('time').value);
-  const [x,v,reason,wall,pressed,age]=snapshot.runs[$('mode').value][step];
+  const [x,v,reason,wall,pressed,age]=evidence.runs[$('mode').value][step];
   const pos=185+105*x;
   $('chair').setAttribute('transform','translate('+pos+' 0)');
   $('wheel').setAttribute('transform','rotate('+x*150+')');
@@ -129,3 +139,14 @@ $('time').oninput=()=>{pause();draw()};
 $('reset').onclick=reset;
 $('mode').onchange=reset;
 reset();
+
+// Read JSON directly so a data refresh doesn't require a Pages rebuild.
+fresh('https://raw.githubusercontent.com/'+repository+'/gh-pages/evidence.json',data=>{
+  if(!/^[a-f0-9]{40}$/.test(data.revision) || !Number.isSafeInteger(data.run) ||
+     !Array.isArray(data.tests) || !data.tests.length ||
+     !Object.keys(snapshot.runs).every(name => data.runs[name].length===81 &&
+       data.runs[name].every(f=>Array.isArray(f) && f.length===6 &&
+         Number.isFinite(f[0]) && Number.isFinite(f[1])))) return;
+  showEvidence(data);
+  draw();
+});
