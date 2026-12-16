@@ -1,0 +1,38 @@
+#!/usr/bin/env python3
+"""Verify generated interfaces and ROS transport on a test-only topic."""
+
+import time
+
+import rclpy
+from carec_interfaces.msg import UserIntent
+from rclpy.node import Node
+
+
+def main():
+    rclpy.init()
+    node = Node("workspace_smoke")
+    received = []
+
+    try:
+        topic = "~/probe"
+        node.create_subscription(UserIntent, topic, received.append, 1)
+        publisher = node.create_publisher(UserIntent, topic, 1)
+        probe = UserIntent(source="workspace_smoke", stop=True, valid=True)
+        probe.stamp = node.get_clock().now().to_msg()
+        deadline = time.monotonic() + 10
+        while rclpy.ok() and time.monotonic() < deadline:
+            publisher.publish(probe)
+            rclpy.spin_once(node, timeout_sec=0.1)
+            if received:
+                if received[0] != probe:
+                    raise RuntimeError("CAREC workspace probe payload mismatch")
+                node.get_logger().info("CAREC_WORKSPACE_SMOKE_OK")
+                return
+        raise RuntimeError("CAREC workspace probe timed out")
+    finally:
+        node.destroy_node()
+        rclpy.try_shutdown()
+
+
+if __name__ == "__main__":
+    main()
