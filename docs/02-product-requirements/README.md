@@ -15,4 +15,4 @@ Requirements use stable identifiers, observable language, and links to hazards a
 | Mobility functions | [Obstacle avoidance](obstacle-avoidance.md), [navigation](navigation.md), [caregiver control](caregiver-control.md) |
 | Cross-cutting | [Emergency stop](emergency-stop.md), [accessibility](accessibility.md), [safety requirements](safety-requirements.md) |
 
-The existing [traceability table](../traceability.md) remains evidence for implemented reference-simulator and firmware behaviors.
+The existing [traceability table](../traceability.md) records evidence for the reference simulator and lists historical firmware and deferred hardware requirements separately.
